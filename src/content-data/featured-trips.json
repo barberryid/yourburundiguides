@@ -1,0 +1,46 @@
+{
+  "trips": [
+    {
+      "place": "Lake Tanganyika",
+      "desc": "One of the world's deepest lakes, right on Bujumbura's doorstep. Good for swimming, sunsets and relaxed lakeside stops.",
+      "bestFor": "Lake views, swimming, sunsets, easy time near Bujumbura",
+      "usually": "Half-day or relaxed local visit",
+      "cta": "Ask about Lake Tanganyika"
+    },
+    {
+      "place": "Gishora Drum Sanctuary",
+      "desc": "Traditional Burundian royal drum performances and one of Burundi's strongest cultural experiences.",
+      "bestFor": "Culture, history, photography, traditional performance",
+      "usually": "Full-day cultural trip from Bujumbura",
+      "cta": "Ask about Gishora"
+    },
+    {
+      "place": "Rusizi National Park",
+      "desc": "Wetlands, hippos, crocodiles and birds close to Bujumbura.",
+      "bestFor": "Wildlife, birds, short nature visits",
+      "usually": "Half-day or short guided visit",
+      "cta": "Ask about Rusizi"
+    },
+    {
+      "place": "Burundi Highlands",
+      "desc": "Rolling green hills, tea plantations and rural villages away from the city.",
+      "bestFor": "Scenery, photography, rural landscapes",
+      "usually": "Full-day or custom route",
+      "cta": "Ask about the highlands"
+    },
+    {
+      "place": "Source of the Nile Area",
+      "desc": "A significant and rarely visited landmark connected to the southernmost source of the Nile River.",
+      "bestFor": "Geography, unusual landmarks, overland travellers",
+      "usually": "Custom day trip",
+      "cta": "Ask about Source of the Nile"
+    },
+    {
+      "place": "Local Markets",
+      "desc": "Busy Bujumbura markets with fresh produce, crafts and local life.",
+      "bestFor": "Local culture, daily life, photography, shopping",
+      "usually": "Short guided city visit",
+      "cta": "Ask about local markets"
+    }
+  ]
+}

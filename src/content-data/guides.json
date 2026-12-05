@@ -1,0 +1,18 @@
+{
+  "gabriel": {
+    "name": "Gabriel Ndikumana",
+    "firstName": "Gabriel",
+    "role": "Lead Guide & Founder",
+    "bio": "Gabriel is a local Bujumbura guide with years of experience helping travellers navigate Burundi safely and comfortably.",
+    "image": "/images/guides/gabriel-burundi-guide.jpg",
+    "alt": "Gabriel Ndikumana, local Burundi guide, helping visitors during a private trip"
+  },
+  "ernest": {
+    "name": "Ernest Bukuru",
+    "firstName": "Ernest",
+    "role": "Guide & Driver",
+    "bio": "Ernest is an experienced local guide and driver who knows Bujumbura and the surrounding regions well.",
+    "image": "/images/guides/ernest-burundi-guide.jpg",
+    "alt": "Ernest Bukuru, local Burundi guide and driver"
+  }
+}

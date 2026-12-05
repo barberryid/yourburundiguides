@@ -1,0 +1,477 @@
+# Content-only editor configuration. Access is granted in Pages CMS, not in this file.
+media:
+  input: public/images
+  output: /images
+  extensions:
+    - jpg
+    - jpeg
+    - png
+    - webp
+  rename: random
+content:
+  - name: home
+    label: Homepage introduction
+    type: file
+    path: src/content-data/home.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: eyebrow
+        label: Location line
+        type: string
+        required: true
+      - name: heading
+        label: Main heading
+        type: string
+        required: true
+      - name: intro
+        label: Introduction
+        type: text
+        required: true
+      - name: image
+        label: Hero photo
+        type: image
+        required: true
+        description: Choose an image from the library or upload a compressed JPG, PNG or
+          WebP.
+      - name: imageAlt
+        label: Photo description
+        type: string
+        required: true
+  - name: services
+    label: Services
+    type: file
+    path: src/content-data/services.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: services
+        label: Services
+        type: object
+        list:
+          min: 1
+          collapsible: true
+        fields:
+          - name: icon
+            label: Icon
+            type: string
+            required: false
+            hidden: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+            required: true
+          - name: bestFor
+            label: Best for
+            type: string
+            list: true
+            required: false
+  - name: prices
+    label: Prices and quotes
+    type: file
+    path: src/content-data/prices.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: priceCards
+        label: Quote options
+        type: object
+        list:
+          min: 1
+          collapsible: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: bestFor
+            label: Best for
+            type: text
+            required: true
+          - name: note
+            label: Pricing note
+            type: text
+            required: true
+          - name: includes
+            label: Included services
+            type: string
+            list: true
+            required: true
+          - name: cta
+            label: Contact button text
+            type: string
+            required: true
+  - name: featured-trips
+    label: Homepage featured trips
+    type: file
+    path: src/content-data/featured-trips.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: trips
+        label: Featured trips
+        type: object
+        list:
+          min: 1
+          collapsible: true
+        fields:
+          - name: place
+            label: Place
+            type: string
+            required: true
+          - name: desc
+            label: Description
+            type: text
+            required: true
+          - name: bestFor
+            label: Best for
+            type: string
+            required: true
+          - name: usually
+            label: Typical duration
+            type: string
+            required: true
+          - name: cta
+            label: Contact button text
+            type: string
+            required: true
+  - name: tours
+    label: Destinations and regional tours
+    type: file
+    path: src/content-data/tours.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: destinations
+        label: Burundi destinations
+        type: object
+        list:
+          min: 1
+          collapsible: true
+        fields: &a1
+          - name: icon
+            label: Icon / emoji
+            type: string
+            required: false
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: area
+            label: Location
+            type: string
+            required: true
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            description: Choose an image from the library or upload a compressed JPG, PNG or
+              WebP.
+          - name: imageAlt
+            label: Photo description
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+            required: true
+          - name: tips
+            label: Travel tips
+            type: string
+            list: true
+            required: true
+      - name: regionalTours
+        label: Regional tours
+        type: object
+        list:
+          min: 1
+          collapsible: true
+        fields: *a1
+  - name: gallery
+    label: Photo gallery
+    type: file
+    path: src/content-data/gallery.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: galleryImages
+        label: Photos
+        type: object
+        list:
+          min: 1
+          collapsible: true
+        fields:
+          - name: src
+            label: Photo
+            type: image
+            required: true
+            description: Choose an image from the library or upload a compressed JPG, PNG or
+              WebP.
+          - name: alt
+            label: Photo description
+            type: string
+            required: true
+          - name: category
+            label: Category
+            type: select
+            required: true
+            options:
+              values:
+                - culture
+                - landscape
+                - lake
+                - wildlife
+                - city
+                - nature
+                - guides
+  - name: reviews
+    label: Traveller reviews
+    type: file
+    path: src/content-data/reviews.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: reviews
+        label: Reviews
+        type: object
+        list:
+          min: 1
+          collapsible: true
+        fields:
+          - name: name
+            label: Traveller name
+            type: string
+            required: true
+          - name: country
+            label: Country
+            type: string
+            required: true
+          - name: text
+            label: Review
+            type: text
+            required: true
+          - name: image
+            label: Photo
+            type: image
+            required: false
+            description: Choose an image from the library or upload a compressed JPG, PNG or
+              WebP.
+          - name: alt
+            label: Photo description
+            type: string
+            required: false
+  - name: faqs
+    label: Frequently asked questions
+    type: file
+    path: src/content-data/faqs.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: faqs
+        label: Questions
+        type: object
+        list:
+          min: 1
+          collapsible: true
+        fields:
+          - name: question
+            label: Question
+            type: string
+            required: true
+          - name: answer
+            label: Answer
+            type: text
+            required: true
+  - name: guides
+    label: Guide profiles
+    type: file
+    path: src/content-data/guides.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: gabriel
+        label: Gabriel
+        type: object
+        fields: &a2
+          - name: name
+            label: Full name
+            type: string
+            required: true
+          - name: firstName
+            label: First name
+            type: string
+            required: true
+          - name: role
+            label: Role
+            type: string
+            required: true
+          - name: bio
+            label: Biography
+            type: text
+            required: true
+          - name: image
+            label: Profile photo
+            type: image
+            required: true
+            description: Choose an image from the library or upload a compressed JPG, PNG or
+              WebP.
+          - name: alt
+            label: Photo description
+            type: string
+            required: true
+      - name: ernest
+        label: Ernest
+        type: object
+        fields: *a2
+  - name: contact
+    label: Public contact details
+    type: file
+    path: src/content-data/contact.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: whatsapp
+        label: WhatsApp number
+        type: string
+        required: true
+        description: Include the country code, for example +257 69 52 87 84.
+      - name: email
+        label: Public contact email
+        type: string
+        required: true
+      - name: whatsappMessage
+        label: Prefilled WhatsApp message
+        type: text
+        required: true
+  - name: page-meta
+    label: Search descriptions
+    type: file
+    path: src/content-data/page-meta.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: home
+        label: Home
+        type: object
+        fields:
+          - name: title
+            label: Search title
+            type: string
+            required: true
+          - name: description
+            label: Search description
+            type: text
+            required: true
+      - name: services
+        label: Services
+        type: object
+        fields:
+          - name: title
+            label: Search title
+            type: string
+            required: true
+          - name: description
+            label: Search description
+            type: text
+            required: true
+      - name: prices
+        label: Prices
+        type: object
+        fields:
+          - name: title
+            label: Search title
+            type: string
+            required: true
+          - name: description
+            label: Search description
+            type: text
+            required: true
+      - name: visa
+        label: Visa
+        type: object
+        fields:
+          - name: title
+            label: Search title
+            type: string
+            required: true
+          - name: description
+            label: Search description
+            type: text
+            required: true
+      - name: photos
+        label: Photos
+        type: object
+        fields:
+          - name: title
+            label: Search title
+            type: string
+            required: true
+          - name: description
+            label: Search description
+            type: text
+            required: true
+      - name: reviews
+        label: Reviews
+        type: object
+        fields:
+          - name: title
+            label: Search title
+            type: string
+            required: true
+          - name: description
+            label: Search description
+            type: text
+            required: true
+      - name: thingsToDo
+        label: Things to do
+        type: object
+        fields:
+          - name: title
+            label: Search title
+            type: string
+            required: true
+          - name: description
+            label: Search description
+            type: text
+            required: true
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - name: title
+            label: Search title
+            type: string
+            required: true
+          - name: description
+            label: Search description
+            type: text
+            required: true
+settings:
+  content:
+    merge: true

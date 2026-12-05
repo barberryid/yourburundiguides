@@ -54,7 +54,7 @@ Homepage-focused components:
 
 ## Content Data
 
-Reusable content is stored in `src/data/`:
+Editable content is stored in `src/content-data/*.json`. Pages CMS exposes browser forms defined by `.pages.yml`. The existing `src/data/*.ts` modules import those files for components:
 
 - `site.ts` - global site metadata, WhatsApp link, email, guide profiles, page titles and descriptions
 - `services.ts` - service cards and best-for lists
@@ -63,7 +63,9 @@ Reusable content is stored in `src/data/`:
 - `gallery.ts` - photo paths, alt text, and categories
 - `faqs.ts` - FAQ accordion content
 
-Update these data files when possible instead of hard-coding repeated content inside page templates.
+Edit the JSON content files or use the CMS instead of hard-coding repeated content inside page templates. See [CMS.md](CMS.md) for owner setup, collaborator access, editing instructions, publishing and rollback. The editor entry page is `/admin/`.
+
+`npm run validate:content` checks required fields and image references; `npm run build` runs it automatically before building. Pull the latest GitHub changes before local work because CMS saves create commits.
 
 ## Homepage Flow
 

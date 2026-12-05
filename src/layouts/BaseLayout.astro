@@ -101,7 +101,7 @@ const sdArray = structuredData
 
     <!-- Structured data -->
     {sdArray.map((sd) => (
-      <script type="application/ld+json" set:html={JSON.stringify(sd)} />
+      <script type="application/ld+json" set:html={JSON.stringify(sd).replace(/</g, '\\u003c')} />
     ))}
   </head>
   <body>
