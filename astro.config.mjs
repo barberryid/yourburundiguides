@@ -12,7 +12,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) =>
-        !page.includes('/404') && !page.includes('/draft') && !page.includes('/admin'),
+        !['/404/', '/404.html', '/admin/'].includes(new URL(page).pathname),
     }),
   ],
 });

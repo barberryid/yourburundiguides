@@ -162,3 +162,11 @@ The configured production site URL is:
 ```text
 https://www.yourburundiguides.com
 ```
+
+## Blog and visual stories
+
+Pages CMS provides Blog posts, Web stories / media and shared Categories collections, with an Add item button for each. The repository starts with 30 draft posts and 30 draft stories; more can be added without code changes. Only Published entries generate public routes and sitemap entries. See [CMS.md](CMS.md#blog-posts-visual-stories-and-categories) for writing, publishing, media and category instructions.
+
+New public routes: `/blog/`, `/blog/<slug>/`, `/stories/`, `/stories/<slug>/`, and `/blog/category/<slug>/` or `/stories/category/<slug>/` for categories with published entries. Drafts are excluded from the website but are readable in this public GitHub repository. Visual stories support square and vertical image/video slides; they are not AMP Web Stories.
+
+Run `npm test` for validation/rendering tests, `npm run test:publishing` for full publishing/unpublishing builds, and `npm run build` for the production build.

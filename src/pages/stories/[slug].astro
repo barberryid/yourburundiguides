@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StoryViewer from '../../components/StoryViewer.astro';
+import { publishedStories, categoryFor, formatDate, type Entry } from '../../data/editorial';
+import { site } from '../../data/site';
+export function getStaticPaths() { return publishedStories.map(story => ({params:{slug:story.slug}, props:{story}})); }
+interface Props { story: Entry }
+const { story } = Astro.props;
+const category = categoryFor(story.category);
+const url = `${site.siteUrl}/stories/${story.slug}/`;
+const structuredData = {'@context':'https://schema.org','@type':'CreativeWork',name:story.title,description:story.metaDescription,datePublished:story.publishDate,url,image:new URL(story.featuredImage,site.siteUrl).href,genre:category.name,author:{'@type':'Organization',name:site.name,url:site.siteUrl}};
+---
+<BaseLayout title={story.seoTitle} description={story.metaDescription} canonical={url} ogImage={story.featuredImage} ogImageAlt={story.featuredImageAlt} structuredData={structuredData}>
+  <article class="container-site py-12">
+    <div class="mx-auto max-w-3xl">
+      <a href="/stories/" class="text-sm underline underline-offset-4">← All visual stories</a>
+      <p class="mt-8 font-bold text-[var(--color-brand-green)]"><a href={`/stories/category/${category.slug}/`}>{category.name}</a></p>
+      <h1 class="display-title mt-3 text-4xl md:text-6xl text-[var(--color-brand-green-dark)]">{story.title}</h1>
+      <p class="mt-5 text-lg text-[var(--color-brand-muted)]">{story.metaDescription}</p>
+      <time class="mt-4 block text-sm text-[var(--color-brand-muted)]" datetime={story.publishDate}>{formatDate(story.publishDate)}</time>
+      <StoryViewer slides={story.slides!} ratio={story.aspectRatio!} />
+      <div class="mt-10 text-center"><a href={site.whatsappLink} class="btn-green" target="_blank" rel="noopener noreferrer">Plan a trip with us</a></div>
+    </div>
+  </article>
+</BaseLayout>

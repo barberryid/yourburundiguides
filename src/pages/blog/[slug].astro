@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
+import { publishedPosts, categoryFor, formatDate, type Entry } from '../../data/editorial';
+import { renderMarkdown } from '../../lib/markdown.mjs';
+import { site } from '../../data/site';
+export function getStaticPaths() { return publishedPosts.map(post => ({params:{slug:post.slug}, props:{post}})); }
+interface Props { post: Entry }
+const { post } = Astro.props;
+const category = categoryFor(post.category);
+const body = await renderMarkdown(post.body!);
+const url = `${site.siteUrl}/blog/${post.slug}/`;
+const structuredData = {
+  '@context':'https://schema.org', '@type':'BlogPosting', headline:post.title,
+  description:post.metaDescription, datePublished:post.publishDate, articleSection:category.name,
+  image:new URL(post.featuredImage, site.siteUrl).href, mainEntityOfPage:url, url,
+  author:{'@type':'Organization', name:site.name, url:site.siteUrl},
+  publisher:{'@type':'Organization', name:site.name, url:site.siteUrl},
+};
+---
+<BaseLayout title={post.seoTitle} description={post.metaDescription} canonical={url} ogImage={post.featuredImage} ogImageAlt={post.featuredImageAlt} ogType="article" structuredData={structuredData}>
+  <article class="container-site py-12 md:py-20">
+    <div class="mx-auto max-w-3xl">
+      <a href="/blog/" class="text-sm underline underline-offset-4">← All blog posts</a>
+      <p class="mt-8 font-bold text-[var(--color-brand-green)]"><a href={`/blog/category/${category.slug}/`}>{category.name}</a></p>
+      <h1 class="display-title mt-3 text-4xl md:text-6xl text-[var(--color-brand-green-dark)]">{post.title}</h1>
+      <p class="mt-5 text-sm text-[var(--color-brand-muted)]">By {site.name} · <time datetime={post.publishDate}>{formatDate(post.publishDate)}</time></p>
+      <img class="mt-8 w-full rounded-2xl" src={post.featuredImage} alt={post.featuredImageAlt} width="1200" height="800" decoding="async" fetchpriority="high" />
+      <div class="blog-prose mt-10" set:html={body} />
+    </div>
+  </article>
+  <WhatsAppCTA heading="Plan your own Burundi trip" subtext="Talk to a local guide about your dates, interests and travel plans." variant="green" />
+</BaseLayout>
+<style is:global>
+  .blog-prose { overflow-wrap:anywhere; font-size:1.1rem; line-height:1.85; }
+  .blog-prose > * + * { margin-top:1.3rem; }
+  .blog-prose h2 { font-size:2rem; margin-top:2.5rem; color:var(--color-brand-green-dark); }
+  .blog-prose h3 { font-size:1.5rem; margin-top:2rem; }
+  .blog-prose ul, .blog-prose ol { padding-left:1.6rem; }
+  .blog-prose ul { list-style:disc; }
+  .blog-prose ol { list-style:decimal; }
+  .blog-prose li + li { margin-top:.5rem; }
+  .blog-prose a { color:var(--color-brand-green-dark); text-decoration:underline; text-underline-offset:3px; }
+  .blog-prose blockquote { border-left:4px solid var(--color-brand-gold); padding:1rem 1.5rem; background:var(--color-brand-sand); }
+  .blog-prose img { border-radius:1rem; }
+  .blog-prose pre { padding:1rem; overflow-x:auto; background:var(--color-brand-sand); }
+</style>

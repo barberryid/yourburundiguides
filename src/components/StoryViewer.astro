@@ -1,0 +1,70 @@
+---
+import type { Slide } from '../data/editorial';
+interface Props { slides: Slide[]; ratio: '1:1' | '9:16' }
+const { slides, ratio } = Astro.props;
+---
+<section class:list={['story-viewer', {'story-square':ratio === '1:1'}]} aria-label="Story slides" data-story-viewer>
+  <div class="story-track" data-story-track tabindex="0" aria-label="Story slides. Swipe or use the Previous and Next buttons.">
+    {slides.map((slide, i) => <figure class="story-slide" aria-label={`Slide ${i + 1} of ${slides.length}`}>
+      <div class="story-frame">
+        {slide.type === 'video' ? <video src={slide.video} poster={slide.poster} controls playsinline preload="none" aria-label={slide.caption}>
+          <p>Your browser cannot play this video. <a href={slide.video}>Open the video</a>.</p>
+        </video> : <img src={slide.image} alt={slide.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" width={ratio === '1:1' ? 1080 : 900} height={ratio === '1:1' ? 1080 : 1600} />}
+      </div>
+      <figcaption class="px-2 pt-5 text-base leading-7">{slide.caption}</figcaption>
+      {slide.type === 'video' && slide.transcript && <details class="px-2 pt-3 text-sm"><summary>Video transcript</summary><p class="mt-3 whitespace-pre-line">{slide.transcript}</p></details>}
+    </figure>)}
+  </div>
+  <div class="story-controls" data-story-controls hidden>
+    <button type="button" data-story-prev aria-label="Previous slide" disabled>← Previous</button>
+    <span aria-live="polite" aria-atomic="true" data-story-counter>1 / {slides.length}</span>
+    <button type="button" data-story-next aria-label="Next slide">Next →</button>
+  </div>
+  <p class="mt-4 text-center text-sm text-[var(--color-brand-muted)]">Swipe through the story. Videos play when you press play.</p>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-story-viewer]').forEach(viewer => {
+    const track = viewer.querySelector<HTMLElement>('[data-story-track]')!;
+    const slides = Array.from(track.querySelectorAll<HTMLElement>('.story-slide'));
+    const previous = viewer.querySelector<HTMLButtonElement>('[data-story-prev]')!;
+    const next = viewer.querySelector<HTMLButtonElement>('[data-story-next]')!;
+    const counter = viewer.querySelector<HTMLElement>('[data-story-counter]')!;
+    const controls = viewer.querySelector<HTMLElement>('[data-story-controls]')!;
+    let active = 0;
+    const update = () => {
+      const position = track.getBoundingClientRect().left;
+      active = slides.reduce((best, slide, i) => Math.abs(slide.getBoundingClientRect().left - position) < Math.abs(slides[best].getBoundingClientRect().left - position) ? i : best, 0);
+      previous.disabled = active === 0;
+      next.disabled = active === slides.length - 1;
+      counter.textContent = `${active + 1} / ${slides.length}`;
+      slides.forEach((slide, i) => { if (i !== active) slide.querySelector('video')?.pause(); });
+    };
+    const move = (offset: number) => {
+      const target = slides[Math.min(slides.length - 1, Math.max(0, active + offset))];
+      track.scrollBy({left:target.getBoundingClientRect().left - track.getBoundingClientRect().left, behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    };
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    track.addEventListener('scroll', update, {passive:true});
+    track.addEventListener('keydown', event => {
+      if (event.target !== track) return; // Preserve native video keyboard controls.
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1); }
+    });
+    controls.hidden = slides.length < 2;
+    update();
+  });
+</script>
+<style>
+  .story-viewer { width:min(100%, 24rem); margin:2rem auto; }
+  .story-square { width:min(100%, 36rem); }
+  .story-track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; }
+  .story-slide { flex:0 0 100%; min-width:0; margin:0; scroll-snap-align:start; }
+  .story-frame { aspect-ratio:9/16; width:100%; overflow:hidden; background:#14241a; border-radius:1rem; }
+  .story-square .story-frame { aspect-ratio:1/1; }
+  .story-frame img, .story-frame video { width:100%; height:100%; object-fit:cover; display:block; }
+  .story-controls { display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin-top:1.5rem; }
+  .story-controls[hidden] { display:none; }
+  .story-controls button { border:1px solid var(--color-brand-border); border-radius:999px; min-height:44px; padding:.45rem 1rem; font-weight:700; cursor:pointer; }
+  .story-controls button:disabled { opacity:.4; cursor:default; }
+  .story-controls button:not(:disabled):hover { background:var(--color-brand-green-dark); color:white; }
+</style>

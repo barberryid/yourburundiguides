@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EditorialList from '../../components/EditorialList.astro';
+import { publishedPosts } from '../../data/editorial';
+---
+<BaseLayout title="Burundi Travel Blog | Your Burundi Guides" description="Travel tips, local stories and practical Burundi trip advice from Your Burundi Guides." canonical="/blog/">
+  <header class="container-site pt-14 md:pt-20">
+    <p class="eyebrow mb-4">Notes from our guides</p>
+    <h1 class="display-title text-5xl md:text-7xl text-[var(--color-brand-green-dark)]">Burundi travel blog</h1>
+    <p class="mt-6 text-xl text-[var(--color-brand-muted)]">Local knowledge, practical travel tips and ideas for your next journey.</p>
+    <a href="/stories/" class="inline-block mt-4 underline underline-offset-4">Explore our visual stories →</a>
+  </header>
+  <EditorialList entries={publishedPosts} allEntries={publishedPosts} kind="blog" />
+</BaseLayout>

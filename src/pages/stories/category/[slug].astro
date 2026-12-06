@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import EditorialList from '../../../components/EditorialList.astro';
+import { publishedStories, categoriesFor, type Category } from '../../../data/editorial';
+export function getStaticPaths() { return categoriesFor(publishedStories).map(category => ({params:{slug:category.slug}, props:{category}})); }
+interface Props { category: Category }
+const {category} = Astro.props;
+---
+<BaseLayout title={`${category.name} | Burundi Visual Stories`} description={category.description || `${category.name}: visual stories from Your Burundi Guides.`}>
+  <header class="container-site pt-14"><p class="eyebrow mb-4">Visual stories</p><h1 class="display-title text-5xl text-[var(--color-brand-green-dark)]">{category.name}</h1>{category.description && <p class="mt-5 text-xl">{category.description}</p>}</header>
+  <EditorialList entries={publishedStories.filter(p => p.category === category.slug)} allEntries={publishedStories} kind="stories" selected={category.slug} />
+</BaseLayout>

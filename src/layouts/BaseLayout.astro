@@ -12,6 +12,7 @@ interface Props {
   ogDescription?: string;
   ogImage?: string;
   ogType?: string;
+  ogImageAlt?: string;
   noindex?: boolean;
   structuredData?: object | object[];
 }
@@ -24,6 +25,7 @@ const {
   ogDescription,
   ogImage = site.defaultOgImage,
   ogType = 'website',
+  ogImageAlt = 'Your Burundi Guides — private local guides in Burundi',
   noindex = false,
   structuredData,
 } = Astro.props;
@@ -78,9 +80,7 @@ const sdArray = structuredData
     <meta property="og:description" content={resolvedOgDesc} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageAbsolute} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Your Burundi Guides — private local guides in Burundi" />
+    <meta property="og:image:alt" content={ogImageAlt} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />

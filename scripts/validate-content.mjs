@@ -45,7 +45,7 @@ function validate(fields, data, at) {
   }
 }
 
-for (const item of config.content) {
+for (const item of config.content.filter(item => item.type === 'file')) {
   try {
     validate(item.fields, JSON.parse(fs.readFileSync(path.join(root, item.path), 'utf8')), item.path);
   } catch (error) { fail(item.path, error.message); }
@@ -58,4 +58,4 @@ if (typeof contact.email !== 'string' || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.tes
 if (errors.length) {
   console.error('Content validation failed. Fix these fields before publishing:\n' + errors.map(e => `- ${e}`).join('\n'));
   process.exitCode = 1;
-} else console.log(`Validated ${config.content.length} editable content files and their image references.`);
+} else console.log(`Validated ${config.content.filter(item => item.type === 'file').length} editable content files and their image references.`);

@@ -9,6 +9,8 @@ const navLinks = [
   { href: '/photos/', label: 'Photos' },
   { href: '/reviews/', label: 'Reviews' },
   { href: '/things-to-do/', label: 'Things to Do' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/stories/', label: 'Stories' },
   { href: '/contact/', label: 'Contact' },
 ];
 
@@ -23,12 +25,12 @@ const currentPath = Astro.url.pathname;
         <span class="truncate">Your Burundi Guides</span>
       </a>
 
-      <nav class="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+      <nav class="hidden items-center gap-1 min-[1440px]:flex" aria-label="Main navigation">
         {navLinks.map((link) => (
           <a
             href={link.href}
             class={`rounded px-3 py-2 text-sm font-bold transition-colors ${
-              currentPath === link.href || currentPath === link.href.replace(/\/$/, '')
+              (link.href !== '/' && currentPath.startsWith(link.href)) || currentPath === link.href || currentPath === link.href.replace(/\/$/, '')
                 ? 'bg-[var(--color-brand-green-soft)] text-[var(--color-brand-green-dark)]'
                 : 'text-[var(--color-brand-charcoal)] hover:bg-[var(--color-brand-green-soft)] hover:text-[var(--color-brand-green-dark)]'
             }`}
@@ -50,7 +52,7 @@ const currentPath = Astro.url.pathname;
 
         <button
           id="mobile-menu-toggle"
-          class="rounded p-2 text-[var(--color-brand-charcoal)] transition-colors hover:bg-[var(--color-brand-green-soft)] hover:text-[var(--color-brand-green-dark)] lg:hidden"
+          class="rounded p-2 text-[var(--color-brand-charcoal)] transition-colors hover:bg-[var(--color-brand-green-soft)] hover:text-[var(--color-brand-green-dark)] min-[1440px]:hidden"
           aria-label="Toggle navigation menu"
           aria-expanded="false"
           aria-controls="mobile-menu"
@@ -68,7 +70,7 @@ const currentPath = Astro.url.pathname;
 
   <nav
     id="mobile-menu"
-    class="hidden border-t border-[var(--color-brand-border)] bg-[var(--color-brand-cream)] lg:hidden"
+    class="hidden border-t border-[var(--color-brand-border)] bg-[var(--color-brand-cream)] min-[1440px]:hidden"
     aria-label="Mobile navigation"
   >
     <div class="space-y-1 px-4 py-3">

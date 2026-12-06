@@ -1,14 +1,299 @@
-# Content-only editor configuration. Access is granted in Pages CMS, not in this file.
+# Content-only editor configuration. Access is granted in Pages CMS.
 media:
-  input: public/images
-  output: /images
-  extensions:
-    - jpg
-    - jpeg
-    - png
-    - webp
-  rename: random
+  - name: images
+    label: Images
+    input: public/images
+    output: /images
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+    rename: random
+  - name: story-videos
+    label: Story videos (under 25 MiB)
+    input: public/media
+    output: /media
+    extensions:
+      - mp4
+      - webm
+    rename: random
 content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: src/content-data/posts
+    format: json
+    filename: "{primary}.json"
+    subfolders: false
+    create:
+      label: Add item
+    view:
+      primary: title
+      fields:
+        - title
+        - status
+        - category
+        - publishDate
+      sort:
+        - title
+        - status
+        - publishDate
+      search:
+        - title
+        - seoTitle
+        - slug
+      default:
+        sort: title
+        order: asc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: status
+        label: Publication status
+        type: select
+        required: true
+        default: draft
+        options:
+          values:
+            - value: draft
+              label: Draft — hidden from the website
+            - value: published
+              label: Published — visible after saving
+        description: Save as Draft while writing. Choose Published only when all content
+          and SEO fields are complete.
+      - name: slug
+        label: Custom URL slug
+        type: string
+        description: Required for publishing. Use lowercase words and hyphens, e.g.
+          visiting-lake-tanganyika. Keep this stable after publishing; changing
+          it changes the URL.
+      - name: seoTitle
+        label: SEO title
+        type: string
+        description: Required for publishing. A clear search title; aim for around 50–60
+          characters.
+      - name: metaDescription
+        label: Meta description
+        type: text
+        description: Required for publishing. Summarize the page for search and sharing;
+          aim for around 150–160 characters.
+      - name: category
+        label: Category
+        type: reference
+        options:
+          collection: categories
+          value: "{fields.slug}"
+          label: "{fields.name}"
+          search: name
+        description: Required for publishing. To add a choice, open Categories and click
+          Add item, save it, then return here.
+      - name: featuredImage
+        label: Featured image / story cover
+        type: image
+        options:
+          media: images
+        description: Required for publishing. Use a compressed JPG, PNG or WebP.
+      - name: featuredImageAlt
+        label: Featured image alt text
+        type: string
+        description: Required for publishing. Describe what is visible in the image.
+      - name: publishDate
+        label: Publication date
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+        description: Required for publishing. This date is displayed on the page; it
+          does not schedule publication. Status controls visibility.
+      - name: body
+        label: Post content
+        type: rich-text
+        options:
+          format: markdown
+          media: images
+        description: Write or paste your formatted article here. Required for
+          publishing. Use headings, lists, links and images.
+  - name: stories
+    label: Web stories / media
+    type: collection
+    path: src/content-data/stories
+    format: json
+    filename: "{primary}.json"
+    subfolders: false
+    create:
+      label: Add item
+    view:
+      primary: title
+      fields:
+        - title
+        - status
+        - category
+        - publishDate
+      sort:
+        - title
+        - status
+        - publishDate
+      search:
+        - title
+        - seoTitle
+        - slug
+      default:
+        sort: title
+        order: asc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: status
+        label: Publication status
+        type: select
+        required: true
+        default: draft
+        options:
+          values:
+            - value: draft
+              label: Draft — hidden from the website
+            - value: published
+              label: Published — visible after saving
+        description: Save as Draft while writing. Choose Published only when all content
+          and SEO fields are complete.
+      - name: slug
+        label: Custom URL slug
+        type: string
+        description: Required for publishing. Use lowercase words and hyphens, e.g.
+          visiting-lake-tanganyika. Keep this stable after publishing; changing
+          it changes the URL.
+      - name: seoTitle
+        label: SEO title
+        type: string
+        description: Required for publishing. A clear search title; aim for around 50–60
+          characters.
+      - name: metaDescription
+        label: Meta description
+        type: text
+        description: Required for publishing. Summarize the page for search and sharing;
+          aim for around 150–160 characters.
+      - name: category
+        label: Category
+        type: reference
+        options:
+          collection: categories
+          value: "{fields.slug}"
+          label: "{fields.name}"
+          search: name
+        description: Required for publishing. To add a choice, open Categories and click
+          Add item, save it, then return here.
+      - name: featuredImage
+        label: Featured image / story cover
+        type: image
+        options:
+          media: images
+        description: Required for publishing. Use a compressed JPG, PNG or WebP.
+      - name: featuredImageAlt
+        label: Featured image alt text
+        type: string
+        description: Required for publishing. Describe what is visible in the image.
+      - name: publishDate
+        label: Publication date
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+        description: Required for publishing. This date is displayed on the page; it
+          does not schedule publication. Status controls visibility.
+      - name: aspectRatio
+        label: Aspect ratio
+        type: select
+        default: 9:16
+        options:
+          values:
+            - value: 1:1
+              label: 1:1 — square
+            - value: 9:16
+              label: 9:16 — vertical
+        description: Slides are cropped to fill this frame; use media composed for your
+          chosen ratio.
+      - name: slides
+        label: Slides
+        type: object
+        list:
+          collapsible: true
+        description: Add and reorder as many slides as needed. Published stories need at
+          least one. Fill only the media fields for the selected slide type.
+        fields:
+          - name: type
+            label: Slide type
+            type: select
+            default: image
+            options:
+              values:
+                - image
+                - video
+          - name: image
+            label: Image (for image slides)
+            type: image
+            options:
+              media: images
+            description: Required for publishing. Use a compressed JPG, PNG or WebP.
+          - name: alt
+            label: Image alt text
+            type: string
+          - name: video
+            label: Video (for video slides)
+            type: file
+            options:
+              media: story-videos
+            description: MP4 or WebM, smaller than 25 MiB. Compress before upload.
+          - name: poster
+            label: Video poster (for video slides)
+            type: image
+            options:
+              media: images
+            description: Required for publishing. Use a compressed JPG, PNG or WebP.
+          - name: caption
+            label: Caption
+            type: text
+            description: Required for every published slide. Displayed below the media.
+          - name: transcript
+            label: Video transcript
+            type: text
+            description: For videos with speech, include the spoken words here.
+  - name: categories
+    label: Categories (posts and stories)
+    type: collection
+    path: src/content-data/categories
+    format: json
+    filename: "{primary}.json"
+    subfolders: false
+    create:
+      label: Add item
+    view:
+      primary: name
+      fields:
+        - name
+        - slug
+      search:
+        - name
+      sort:
+        - name
+    fields:
+      - name: name
+        label: Category name
+        type: string
+        required: true
+      - name: slug
+        label: Category ID / URL slug
+        type: string
+        required: true
+        description: Use unique lowercase words separated by hyphens. Keep this
+          unchanged once posts or stories use it.
+      - name: description
+        label: Category description
+        type: text
   - name: home
     label: Homepage introduction
     type: file
@@ -162,7 +447,7 @@ content:
         list:
           min: 1
           collapsible: true
-        fields: &a1
+        fields:
           - name: icon
             label: Icon / emoji
             type: string
@@ -200,7 +485,38 @@ content:
         list:
           min: 1
           collapsible: true
-        fields: *a1
+        fields:
+          - name: icon
+            label: Icon / emoji
+            type: string
+            required: false
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: area
+            label: Location
+            type: string
+            required: true
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            description: Choose an image from the library or upload a compressed JPG, PNG or
+              WebP.
+          - name: imageAlt
+            label: Photo description
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+            required: true
+          - name: tips
+            label: Travel tips
+            type: string
+            list: true
+            required: true
   - name: gallery
     label: Photo gallery
     type: file
@@ -314,7 +630,7 @@ content:
       - name: gabriel
         label: Gabriel
         type: object
-        fields: &a2
+        fields:
           - name: name
             label: Full name
             type: string
@@ -344,7 +660,33 @@ content:
       - name: ernest
         label: Ernest
         type: object
-        fields: *a2
+        fields:
+          - name: name
+            label: Full name
+            type: string
+            required: true
+          - name: firstName
+            label: First name
+            type: string
+            required: true
+          - name: role
+            label: Role
+            type: string
+            required: true
+          - name: bio
+            label: Biography
+            type: text
+            required: true
+          - name: image
+            label: Profile photo
+            type: image
+            required: true
+            description: Choose an image from the library or upload a compressed JPG, PNG or
+              WebP.
+          - name: alt
+            label: Photo description
+            type: string
+            required: true
   - name: contact
     label: Public contact details
     type: file
