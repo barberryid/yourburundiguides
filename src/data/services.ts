@@ -1,6 +1,7 @@
 import content from '../content-data/services.json';
 
 export interface Service {
+  anchor?: string;
   icon: string;
   title: string;
   description: string;

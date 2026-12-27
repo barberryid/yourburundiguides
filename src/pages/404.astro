@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 ---
 <BaseLayout title="Page not found | Your Burundi Guides" noindex>
-  <section class="container-site py-20">
-    <p class="eyebrow">Page not found</p>
-    <h1 class="display-title text-5xl mt-4 text-[var(--color-brand-green-dark)]">Let’s find your way back.</h1>
-    <p class="mt-6">This page isn’t available. Explore our trips or return to the homepage.</p>
-    <a href="/" class="btn-green mt-8">Return to the homepage</a>
-  </section>
+  <div class="section">
+    <SectionHeading title="Let’s find your way back." theme="sand" subtitle="We couldn’t find this page. Explore our trips or return to the homepage.">
+      <div class="actions mt-6">
+        <a href="/" class="btn-green">Return to the homepage</a>
+        <a href="/things-to-do/" class="btn-outline-dark">Explore trip ideas</a>
+      </div>
+    </SectionHeading>
+  </div>
 </BaseLayout>

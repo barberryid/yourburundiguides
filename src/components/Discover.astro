@@ -1,0 +1,51 @@
+---
+import { trips } from '../content-data/featured-trips.json';
+import Icon from './Icon.astro';
+import Drum from './Drum.astro';
+import Photo from './Photo.astro';
+import WhatsAppLink from './WhatsAppLink.astro';
+const scenes = [
+  { src:'/images/hero/burundi-local-guides-hero.jpg', alt:'Two men in yellow shirts playing drums with traditional drummers at Gishora' },
+  { src:'/images/gallery/lake-tanganyika-fishermen.jpg', alt:'Fishermen in a wooden boat on Lake Tanganyika' },
+  { src:'/images/gallery/wetland-water-lilies.jpg', alt:'Water lilies and palms in the wetlands at Rusizi' },
+];
+---
+<section class="shell section" id="trips">
+  <div class="section-head" id="photos">
+    <h2>Discover Burundi <Drum /></h2>
+    <a class="text-link" href="/photos/">View all photos <Icon name="arrow" /></a>
+  </div>
+  <div class="scenes">
+    {scenes.map(({src,alt},index) => (
+      <Photo src={src} alt={alt} class="cover" widths={[400, 640, 960, 1280, 1600, 2160]}
+        sizes={index === 0 ? '(max-width: 44rem) 94vw, (max-width: 106rem) 61vw, 1050px' : '(max-width: 44rem) 94vw, 31vw'} />
+    ))}
+  </div>
+  <div class="trio trips">
+    {trips.map(trip => (
+      <article>
+        <h3>{trip.place}</h3>
+        <p>{trip.desc}</p>
+        <p class="timing">{trip.usually}</p>
+        <WhatsAppLink subtle>{trip.cta}</WhatsAppLink>
+      </article>
+    ))}
+  </div>
+  <a class="btn-outline-dark" href="/things-to-do/">Things to do in Burundi <Icon name="arrow" /></a>
+</section>
+<style>
+  h2 { display:flex; gap:.3em; align-items:center; }
+  h2 :global(svg) { color:var(--red); }
+  .scenes { display:grid; gap:clamp(.65rem,1.35vw,1.5rem); grid-template-columns:2fr 1fr; grid-template-rows:repeat(2,minmax(0,1fr)); aspect-ratio:2.4; }
+  .scenes :global(img) { border-radius:var(--radius); min-height:0; }
+  .scenes :global(img:first-child) { grid-row:span 2; }
+  .trips { margin-block:calc(var(--gap) * 1.5) var(--gap); }
+  article { display:flex; flex-direction:column; align-items:start; gap:.6rem; border-top:1px solid var(--rule); padding-top:var(--gap); }
+  .timing { margin-top:auto; font-size:1rem; font-weight:600; }
+  @media(max-width:59rem) { .trips { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:44rem) {
+    .scenes, .trips { grid-template-columns:1fr; aspect-ratio:auto; grid-template-rows:auto; }
+    .scenes :global(img) { aspect-ratio:1.6; }
+    h2 :global(svg) { width:1.15em; }
+  }
+</style>

@@ -1,71 +1,27 @@
 ---
 import { faqs } from '../data/faqs';
-import SectionHeading from './SectionHeading.astro';
-
-interface Props {
-  preview?: boolean;
-}
-
-const { preview = false } = Astro.props;
-const displayFaqs = preview ? faqs.slice(0, 5) : faqs;
 ---
-
-<section id="faq" class="py-16 md:py-24 bg-[var(--color-brand-sand)]">
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-    <SectionHeading
-      title="Common questions"
-      subtitle="Things travellers often ask before visiting Burundi."
-    />
-
-    <div class="space-y-4" data-accordion>
-      {displayFaqs.map((faq, i) => (
-        <article class="card border border-[var(--color-brand-border)]">
-          <h3 class="text-base">
-            <button
-              type="button"
-              class="flex w-full items-center justify-between gap-4 text-left font-semibold text-[var(--color-brand-green-dark)]"
-              aria-expanded={i === 0 ? 'true' : 'false'}
-              aria-controls={`faq-panel-${i}`}
-              id={`faq-button-${i}`}
-            >
-              <span>{faq.question}</span>
-              <svg class="h-5 w-5 flex-shrink-0 text-[var(--color-brand-green)] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-          </h3>
-          <div
-            id={`faq-panel-${i}`}
-            role="region"
-            aria-labelledby={`faq-button-${i}`}
-            class={`mt-3 text-base leading-8 text-[var(--color-brand-muted)] ${i === 0 ? '' : 'hidden'}`}
-          >
-            <p>{faq.answer}</p>
-          </div>
-        </article>
-      ))}
-    </div>
-
-    {preview && (
-      <div class="text-center mt-8">
-        <a href="/contact/" class="btn-green">
-          Ask Gabriel directly on WhatsApp
-        </a>
-      </div>
-    )}
+<section class="shell section" id="faq">
+  <h2>Frequently asked questions</h2>
+  <div>
+    {faqs.map((faq, index) => (
+      <details open={index === 0}>
+        <summary id={`faq-button-${index}`}>{faq.question}</summary>
+        <p id={`faq-panel-${index}`}>{faq.answer}</p>
+      </details>
+    ))}
   </div>
 </section>
-
-<script>
-  document.querySelectorAll('[data-accordion]').forEach((accordion) => {
-    accordion.querySelectorAll('button[aria-controls]').forEach((button) => {
-      button.addEventListener('click', () => {
-        const panel = document.getElementById(button.getAttribute('aria-controls') || '');
-        const expanded = button.getAttribute('aria-expanded') === 'true';
-        button.setAttribute('aria-expanded', String(!expanded));
-        panel?.classList.toggle('hidden', expanded);
-        button.querySelector('svg')?.classList.toggle('rotate-180', !expanded);
-      });
-    });
-  });
-</script>
+<style>
+  section { display:grid; grid-template-columns:2fr 3fr; gap:var(--gap); }
+  h2 { max-width:14ch; text-wrap:wrap; }
+  details { border-bottom:1px solid var(--rule); }
+  details:first-child { border-top:1px solid var(--rule); }
+  summary { display:flex; list-style:none; align-items:center; justify-content:space-between; gap:1rem; font-size:clamp(1.15rem,1rem + .55vw,1.55rem); font-weight:700; line-height:1.25; padding:1.25rem 0; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:''; flex:none; width:1em; height:1em; background:linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat; }
+  details[open] summary::after { background-size:100% 2px,2px 0; transform:rotate(180deg); }
+  summary:hover { color:var(--action); }
+  p { padding-bottom:1.5rem; }
+  @media(max-width:55rem) { section { grid-template-columns:1fr; } h2 { max-width:none; } }
+</style>

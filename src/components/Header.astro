@@ -1,114 +1,117 @@
 ---
 import { site } from '../data/site';
+import { mainLinks, explore, advice, contactLinks } from '../data/navigation';
+import Stars from './Stars.astro';
+import Icon from './Icon.astro';
+import WhatsAppLink from './WhatsAppLink.astro';
 
-const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/services/', label: 'Services' },
-  { href: '/prices/', label: 'Prices' },
-  { href: '/visa/', label: 'Visa' },
-  { href: '/photos/', label: 'Photos' },
-  { href: '/reviews/', label: 'Reviews' },
-  { href: '/things-to-do/', label: 'Things to Do' },
-  { href: '/blog/', label: 'Blog' },
-  { href: '/stories/', label: 'Stories' },
-  { href: '/contact/', label: 'Contact' },
-];
-
-const currentPath = Astro.url.pathname;
+const home = Astro.url.pathname === '/';
+const current = (link: string) => Astro.url.pathname === link ? 'page' : undefined;
 ---
-
-<header class="sticky top-0 z-40 bg-[var(--color-brand-cream)] border-b border-[var(--color-brand-border)] shadow-sm">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex h-16 items-center justify-between gap-4">
-      <a href="/" class="flex min-w-0 items-center gap-3 font-serif text-xl font-extrabold text-[var(--color-brand-charcoal)] hover:text-[var(--color-brand-green)] transition-colors">
-        <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[var(--color-brand-green)] text-xs font-black text-white">YBG</span>
-        <span class="truncate">Your Burundi Guides</span>
-      </a>
-
-      <nav class="hidden items-center gap-1 min-[1440px]:flex" aria-label="Main navigation">
-        {navLinks.map((link) => (
-          <a
-            href={link.href}
-            class={`rounded px-3 py-2 text-sm font-bold transition-colors ${
-              (link.href !== '/' && currentPath.startsWith(link.href)) || currentPath === link.href || currentPath === link.href.replace(/\/$/, '')
-                ? 'bg-[var(--color-brand-green-soft)] text-[var(--color-brand-green-dark)]'
-                : 'text-[var(--color-brand-charcoal)] hover:bg-[var(--color-brand-green-soft)] hover:text-[var(--color-brand-green-dark)]'
-            }`}
-          >
-            {link.label}
-          </a>
-        ))}
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <a
-          href={site.whatsappLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden min-h-11 items-center gap-2 rounded-full bg-[var(--color-brand-green)] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[var(--color-brand-green-dark)] sm:flex"
-        >
-          WhatsApp Gabriel
-        </a>
-
-        <button
-          id="mobile-menu-toggle"
-          class="rounded p-2 text-[var(--color-brand-charcoal)] transition-colors hover:bg-[var(--color-brand-green-soft)] hover:text-[var(--color-brand-green-dark)] min-[1440px]:hidden"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-        >
-          <svg id="icon-open" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg id="icon-close" class="hidden h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <nav
-    id="mobile-menu"
-    class="hidden border-t border-[var(--color-brand-border)] bg-[var(--color-brand-cream)] min-[1440px]:hidden"
-    aria-label="Mobile navigation"
-  >
-    <div class="space-y-1 px-4 py-3">
-      {navLinks.map((link) => (
-        <a
-          href={link.href}
-          class={`block rounded px-3 py-2.5 text-sm font-bold transition-colors ${
-            currentPath === link.href
-              ? 'bg-[var(--color-brand-green-soft)] text-[var(--color-brand-green-dark)]'
-              : 'text-[var(--color-brand-charcoal)] hover:bg-[var(--color-brand-green-soft)] hover:text-[var(--color-brand-green-dark)]'
-          }`}
-        >
-          {link.label}
-        </a>
+<header class="site-header">
+  <div class:list={['shell', 'mast', { home }]}>
+    <a class="brand" href="/" aria-label={home ? 'Your Burundi Guides home' : undefined}>
+      <Stars />{!home && <span>{site.name}</span>}
+    </a>
+    <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path id="icon-open" d="M1 5h22M1 12h22M1 19h22" />
+        <path id="icon-close" d="m4 4 16 16M4 20 20 4" />
+      </svg> Menu
+    </button>
+    <nav id="mobile-menu" aria-label="Main navigation">
+      {mainLinks.map(({href,label}) => <a href={href} aria-current={current(href)}>{label}</a>)}
+      {[explore, advice].map(({id,label,links}) => (
+        <div class="nav-group">
+          <button type="button" aria-expanded="false" aria-controls={id}>{label}<Icon name="chevron" /></button>
+          <div class="subnav" id={id}>
+            {links.map(({href,label}) => <a href={href} aria-current={current(href)}>{label}</a>)}
+          </div>
+        </div>
       ))}
-      <a
-        href={site.whatsappLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="mt-3 flex min-h-12 w-full items-center justify-center rounded-full bg-[var(--color-brand-green)] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[var(--color-brand-green-dark)]"
-      >
-        WhatsApp Gabriel
-      </a>
-    </div>
-  </nav>
+      {contactLinks.map(({href,label}) => <a href={href} aria-current={current(href)}>{label}</a>)}
+    </nav>
+    <WhatsAppLink><span>WhatsApp<span class="recipient"> Gabriel</span></span></WhatsAppLink>
+  </div>
 </header>
 
 <script>
-  const toggle = document.getElementById('mobile-menu-toggle');
-  const menu = document.getElementById('mobile-menu');
-  const iconOpen = document.getElementById('icon-open');
-  const iconClose = document.getElementById('icon-close');
-
-  toggle?.addEventListener('click', () => {
-    const isOpen = !menu?.classList.contains('hidden');
-    menu?.classList.toggle('hidden');
-    iconOpen?.classList.toggle('hidden');
-    iconClose?.classList.toggle('hidden');
-    toggle.setAttribute('aria-expanded', String(!isOpen));
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const toggle = header.querySelector('button')!;
+  const groups = [...header.querySelectorAll<HTMLButtonElement>('.nav-group button')];
+  function close(menu = true) {
+    for (const button of menu ? [toggle, ...groups] : groups) button.setAttribute('aria-expanded', 'false');
+  }
+  for (const button of [toggle, ...groups]) {
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') === 'true';
+      close(button === toggle);
+      button.setAttribute('aria-expanded', String(!open));
+    });
+  }
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const active = groups.find(button => button.getAttribute('aria-expanded') === 'true') ?? toggle;
+    if (active.getAttribute('aria-expanded') === 'true') {
+      close(active === toggle);
+      active.focus();
+    }
   });
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element) || !event.target.closest('.site-header button')) close();
+  });
+  header.addEventListener('focusout', event => {
+    if (!event.relatedTarget) return;
+    if (!(event.relatedTarget instanceof Node) || !header.contains(event.relatedTarget)) close();
+    else {
+      const open = groups.find(button => button.getAttribute('aria-expanded') === 'true');
+      if (!open?.parentElement?.contains(event.relatedTarget)) close(false);
+    }
+  });
+  header.classList.add('enhanced');
 </script>
+
+<style>
+  .site-header { background:var(--cream); position:relative; z-index:2; }
+  .mast, nav, .brand, .mast button, nav a { display:flex; align-items:center; }
+  .mast { gap:1rem; min-height:4.6rem; padding-block:.65rem; justify-content:space-between; flex-wrap:wrap; }
+  .brand { gap:.7rem; font-size:1.28rem; font-weight:900; letter-spacing:-.04em; line-height:1; min-height:44px; }
+  .brand :global(svg) { color:var(--red); }
+  nav { gap:clamp(1rem, 1.85vw, 2rem); font-size:clamp(1rem,1.22vw,1.125rem); font-weight:600; }
+  nav a, .mast button { min-height:44px; gap:.3em; cursor:pointer; }
+  nav a:hover, nav button:hover, nav a[aria-current], nav button[aria-expanded=true] {
+    text-decoration:underline; text-underline-offset:.35em; text-decoration-color:var(--red); text-decoration-thickness:2px;
+  }
+  .nav-group { position:relative; }
+  .subnav { display:grid; }
+  .mast button, .enhanced button[aria-expanded=false] + .subnav,
+  [aria-expanded=false] #icon-close, [aria-expanded=true] #icon-open { display:none; }
+  .enhanced .nav-group button { display:flex; }
+  .nav-group button[aria-expanded=true] :global(svg) { transform:rotate(180deg); }
+  .mast :global(.btn-green) { font-size:1rem; min-height:44px; padding:.7rem 1.15rem; }
+  @media(min-width:78rem) {
+    .enhanced .subnav { position:absolute; top:100%; left:-1rem; padding:.75rem 1.2rem; background:var(--cream); border:1px solid var(--ink); min-width:13rem; border-radius:.7rem; }
+  }
+  @media(max-width:77.999rem) {
+    .mast { gap:.35rem .85rem; min-height:4rem; }
+    .brand { margin-right:auto; }
+    .enhanced #mobile-menu-toggle { display:flex; font-weight:700; font-size:1rem; }
+    .enhanced #mobile-menu-toggle[aria-expanded=false] + nav { display:none; }
+    nav { width:100%; order:4; display:block; padding:.5rem 0; border-top:1px solid var(--rule); }
+    .enhanced .subnav { padding-left:1rem; border-left:2px solid var(--red); }
+  }
+  @media(max-width:39rem) {
+    .mast :global(.btn-green) { order:5; }
+    .enhanced:has(#mobile-menu-toggle[aria-expanded=false]) .mast:not(.home) :global(.btn-green) { display:none; }
+    .home :global(.btn-green) { order:0; padding:.55rem .85rem; gap:.3rem; }
+    .home .recipient { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .home .brand { margin-right:0; }
+    .brand { font-size:1.12rem; }
+    .brand:has(span) :global(svg) { display:none; }
+  }
+  @media(max-width:22rem) {
+    .mast { gap:.25rem; }
+    .home .brand :global(svg) { width:3.1rem; }
+    .home :global(.btn-green) { padding:.5rem .65rem; }
+  }
+</style>

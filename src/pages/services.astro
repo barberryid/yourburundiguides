@@ -28,90 +28,23 @@ const structuredData = {
   canonical={`${site.siteUrl}/services/`}
   structuredData={structuredData}
 >
-  <!-- Page header -->
-  <div class="bg-[var(--color-brand-green-dark)] text-white py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl">
-        <p class="eyebrow mb-3">What We Offer</p>
-        <h1 class="display-title text-balance mb-5 text-5xl md:text-6xl">Burundi Guiding Services</h1>
-        <p class="text-xl leading-9 text-white/80">
-          Gabriel and Ernest offer practical local support for independent travellers visiting Burundi. From airport pickup to custom multi-day trips — see the full range of <a href="/services/#service-list" class="underline hover:text-white">private guiding services</a> below.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- All services grid -->
-  <div id="service-list">
-    <ServiceCards preview={false} />
-  </div>
-
-  <!-- How it works -->
-  <section class="py-16 bg-[var(--color-brand-cream)]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <SectionHeading
-        title="How to Book"
-        subtitle="Booking is simple. Everything is arranged directly with Gabriel over WhatsApp."
-      />
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-3xl mx-auto">
-        {[
-          { step: '1', title: 'Message Gabriel', desc: 'Send your travel dates, group size, arrival city, and what you want to do. Use WhatsApp for the fastest reply.' },
-          { step: '2', title: 'Get a clear quote', desc: 'Gabriel will reply with options and a clear price before you commit. No obligation.' },
-          { step: '3', title: 'Travel with local support', desc: 'Arrive knowing your guide, transport, and plan are sorted. Adjust the plan as you go if needed.' },
-        ].map((item) => (
-          <div class="text-center">
-            <div class="w-12 h-12 rounded-full bg-[var(--color-brand-green)] text-white font-bold text-xl flex items-center justify-center mx-auto mb-4">
-              {item.step}
-            </div>
-            <h3 class="font-bold text-[var(--color-brand-green-dark)] mb-2">{item.title}</h3>
-            <p class="text-base leading-7 text-[var(--color-brand-muted)]">{item.desc}</p>
-          </div>
-        ))}
-      </div>
-
-      <!-- Internal links -->
-      <div class="mt-12 flex flex-wrap justify-center gap-4 text-sm">
-        <a href="/prices/" class="text-[var(--color-brand-green)] underline hover:text-[var(--color-brand-green-dark)]">
-          See Burundi guide prices
-        </a>
-        <span class="text-[var(--color-brand-border)]">·</span>
-        <a href="/things-to-do/" class="text-[var(--color-brand-green)] underline hover:text-[var(--color-brand-green-dark)]">
-          Things to do in Burundi with a local guide
-        </a>
-        <span class="text-[var(--color-brand-border)]">·</span>
-        <a href="/contact/" class="text-[var(--color-brand-green)] underline hover:text-[var(--color-brand-green-dark)]">
-          Contact Gabriel on WhatsApp
-        </a>
-      </div>
+  <SectionHeading title="Burundi guiding services"
+    subtitle="We can pick you up at the airport, take you on a private tour or help plan several days in Burundi. You can book any of our services on its own.">
+    <a href="#service-list" class="text-link mt-4">Browse our services <span aria-hidden="true">↓</span></a>
+  </SectionHeading>
+  <div id="service-list"><ServiceCards /></div>
+  <section class="reading section space-y-6">
+    <h2>Before you book</h2>
+    <p>Message Gabriel with your dates, group size, arrival city and interests. We’ll send you a plan and a clear quote with no obligation. You can adjust the plan as you go.</p>
+    <h3>When should I get in touch?</h3>
+    <p>Contact us as early as you can, especially during busy periods. Last-minute arrangements depend on availability. Even a few days’ notice helps.</p>
+    <h3>Can you recommend accommodation?</h3>
+    <p>Gabriel can suggest places in Bujumbura and beyond for different budgets. You’ll book your accommodation directly.</p>
+    <div class="actions">
+      <a href="/prices/" class="text-link">Compare prices</a>
+      <a href="/things-to-do/" class="text-link">Things to do</a>
+      <a href="/contact/" class="text-link">Contact Gabriel</a>
     </div>
   </section>
-
-  <!-- Practical notes -->
-  <section class="py-12 bg-[var(--color-brand-bg-light)]">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <SectionHeading
-        title="Practical Notes"
-        subtitle="A few things to know before you book."
-        centered={false}
-      />
-      <div class="space-y-6">
-        {[
-          { q: 'Can I book just one service, like transport only?', a: 'Yes. You can book airport pickup only, transport only, or guiding only. Gabriel will advise on what makes sense for your specific trip.' },
-          { q: 'Is a guide available for my exact travel dates?', a: 'Availability varies. Contact Gabriel as early as possible, especially if you are travelling during busy periods.' },
-          { q: 'Can the guide arrange accommodation recommendations?', a: 'Gabriel can recommend options to suit different budgets. He cannot directly book accommodation on your behalf, but can advise on what is available in Bujumbura and beyond.' },
-          { q: 'Can you help with last-minute arrangements?', a: 'Sometimes — it depends on availability. WhatsApp Gabriel as soon as you know your plans. Even a few days notice helps.' },
-        ].map((item) => (
-          <div>
-            <h3 class="font-semibold text-[var(--color-brand-green-dark)] mb-1">{item.q}</h3>
-            <p class="text-base leading-7 text-[var(--color-brand-muted)]">{item.a}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <WhatsAppCTA
-    heading="Ready to plan your Burundi trip?"
-    subtext="Message Gabriel on WhatsApp with your dates, group size, and what you want to do. He will reply with options and a clear price."
-  />
+  <WhatsAppCTA />
 </BaseLayout>

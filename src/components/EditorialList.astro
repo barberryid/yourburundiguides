@@ -1,9 +1,10 @@
 ---
+import Photo from './Photo.astro';
 import { categoryFor, categoriesFor, formatDate, type Entry } from '../data/editorial';
 interface Props { entries: Entry[]; allEntries: Entry[]; kind: 'blog' | 'stories'; selected?: string }
 const { entries, allEntries, kind, selected } = Astro.props;
 ---
-<section class="container-site py-12 md:py-16">
+<section class="shell section">
   <nav aria-label={`${kind === 'blog' ? 'Blog' : 'Story'} categories`} class="category-links">
     <a href={`/${kind}/`} aria-current={!selected ? 'page' : undefined}>All {kind === 'blog' ? 'posts' : 'stories'}</a>
     {categoriesFor(allEntries).map(category => (
@@ -12,28 +13,29 @@ const { entries, allEntries, kind, selected } = Astro.props;
   </nav>
   {entries.length ? <div class="editorial-grid">
     {entries.map(entry => (
-      <article class="card overflow-hidden !p-0">
-        <a href={`/${kind}/${entry.slug}/`} tabindex="-1" aria-hidden="true">
-          <img src={entry.featuredImage} alt="" width="900" height="600" class="editorial-thumbnail" loading="lazy" decoding="async" />
-        </a>
+      <article class="card !p-0">
+        <Photo src={entry.featuredImage} alt={entry.featuredImageAlt} class="editorial-thumbnail"
+          sizes="(max-width: 42rem) 94vw, (max-width: 65rem) 46vw, 30vw" />
         <div class="p-6">
-          <p class="text-sm font-bold text-[var(--color-brand-green)]">{categoryFor(entry.category).name}{kind === 'stories' && ` · ${entry.aspectRatio === '1:1' ? 'Square' : 'Vertical'} story`}</p>
-          <h2 class="mt-3 text-2xl"><a href={`/${kind}/${entry.slug}/`} class="hover:underline">{entry.title}</a></h2>
-          <p class="mt-3 text-base text-[var(--color-brand-muted)]">{entry.metaDescription}</p>
-          <time class="mt-5 block text-sm text-[var(--color-brand-muted)]" datetime={entry.publishDate}>{formatDate(entry.publishDate)}</time>
+          <p class="text-base font-bold text-[var(--action)]">{categoryFor(entry.category).name}{kind === 'stories' && ` · ${entry.aspectRatio === '1:1' ? 'Square' : 'Vertical'} story`}</p>
+          <h2 class="mt-3"><a href={`/${kind}/${entry.slug}/`} class="hover:underline">{entry.title}</a></h2>
+          <p class="mt-3">{entry.metaDescription}</p>
+          <time class="mt-5 block text-base" datetime={entry.publishDate}>{formatDate(entry.publishDate)}</time>
         </div>
       </article>
     ))}
   </div> : <div class="card max-w-2xl">
-    <h2 class="text-2xl">{kind === 'blog' ? 'Travel notes are on their way' : 'New stories are on their way'}</h2>
+    <h2>{kind === 'blog' ? 'Travel notes are on their way' : 'New stories are on their way'}</h2>
     <p class="mt-4">{kind === 'blog' ? 'We’ll share local advice, trip ideas and stories from our guides here.' : 'Explore moments from Burundi and our regional trips here soon.'}</p>
     <a href="/things-to-do/" class="btn-green mt-6">Explore trip ideas</a>
   </div>}
 </section>
 <style>
+  .editorial-grid article { position:relative; }
+  .editorial-grid h2 a::after { content:''; position:absolute; inset:0; }
   .category-links { display:flex; flex-wrap:wrap; gap:.65rem; margin-bottom:2rem; }
-  .category-links a { border:1px solid var(--color-brand-border); border-radius:999px; padding:.45rem 1rem; font-size:.9rem; font-weight:700; }
-  .category-links a[aria-current], .category-links a:hover { background:var(--color-brand-green-dark); color:white; }
-  .editorial-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:1.5rem; }
-  .editorial-thumbnail { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; }
+  .category-links a { border:1px solid var(--ink); border-radius:999px; padding:.45rem 1rem; display:flex; align-items:center; min-height:44px; font-size:1rem; font-weight:700; }
+  .category-links a[aria-current], .category-links a:hover { background:var(--action); color:white; }
+  .editorial-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr)); gap:1.5rem; }
+  :global(.editorial-thumbnail) { border-radius:var(--radius) var(--radius) 0 0; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; }
 </style>

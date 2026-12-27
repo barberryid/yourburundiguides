@@ -1,15 +1,16 @@
 ---
+import Photo from './Photo.astro';
 import type { Slide } from '../data/editorial';
 interface Props { slides: Slide[]; ratio: '1:1' | '9:16' }
 const { slides, ratio } = Astro.props;
 ---
 <section class:list={['story-viewer', {'story-square':ratio === '1:1'}]} aria-label="Story slides" data-story-viewer>
-  <div class="story-track" data-story-track tabindex="0" aria-label="Story slides. Swipe or use the Previous and Next buttons.">
+  <div role="group" class="story-track" data-story-track tabindex="0" aria-label="Story slides. Swipe or use the Previous and Next buttons.">
     {slides.map((slide, i) => <figure class="story-slide" aria-label={`Slide ${i + 1} of ${slides.length}`}>
       <div class="story-frame">
         {slide.type === 'video' ? <video src={slide.video} poster={slide.poster} controls playsinline preload="none" aria-label={slide.caption}>
           <p>Your browser cannot play this video. <a href={slide.video}>Open the video</a>.</p>
-        </video> : <img src={slide.image} alt={slide.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" width={ratio === '1:1' ? 1080 : 900} height={ratio === '1:1' ? 1080 : 1600} />}
+        </video> : <Photo src={slide.image!} alt={slide.alt!} priority={i === 0} sizes={ratio === '1:1' ? '(max-width: 38rem) 94vw, 576px' : '(max-width: 26rem) 94vw, 384px'} />}
       </div>
       <figcaption class="px-2 pt-5 text-base leading-7">{slide.caption}</figcaption>
       {slide.type === 'video' && slide.transcript && <details class="px-2 pt-3 text-sm"><summary>Video transcript</summary><p class="mt-3 whitespace-pre-line">{slide.transcript}</p></details>}
@@ -20,7 +21,7 @@ const { slides, ratio } = Astro.props;
     <span aria-live="polite" aria-atomic="true" data-story-counter>1 / {slides.length}</span>
     <button type="button" data-story-next aria-label="Next slide">Next →</button>
   </div>
-  <p class="mt-4 text-center text-sm text-[var(--color-brand-muted)]">Swipe through the story. Videos play when you press play.</p>
+  <p class="mt-4 text-center text-base">Swipe through the story. Videos play when you press play.</p>
 </section>
 <script>
   document.querySelectorAll<HTMLElement>('[data-story-viewer]').forEach(viewer => {
@@ -59,12 +60,12 @@ const { slides, ratio } = Astro.props;
   .story-square { width:min(100%, 36rem); }
   .story-track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; }
   .story-slide { flex:0 0 100%; min-width:0; margin:0; scroll-snap-align:start; }
-  .story-frame { aspect-ratio:9/16; width:100%; overflow:hidden; background:#14241a; border-radius:1rem; }
+  .story-frame { aspect-ratio:9/16; width:100%; overflow:hidden; background:var(--ink); border-radius:1rem; }
   .story-square .story-frame { aspect-ratio:1/1; }
-  .story-frame img, .story-frame video { width:100%; height:100%; object-fit:cover; display:block; }
-  .story-controls { display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin-top:1.5rem; }
+  .story-frame :global(img), .story-frame video { width:100%; height:100%; object-fit:contain; display:block; }
+  .story-controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.4rem; font-size:1rem; margin-top:1.5rem; }
   .story-controls[hidden] { display:none; }
-  .story-controls button { border:1px solid var(--color-brand-border); border-radius:999px; min-height:44px; padding:.45rem 1rem; font-weight:700; cursor:pointer; }
+  .story-controls button { border:1px solid var(--ink); border-radius:999px; min-height:44px; padding:.45rem .7rem; font-weight:700; cursor:pointer; }
   .story-controls button:disabled { opacity:.4; cursor:default; }
-  .story-controls button:not(:disabled):hover { background:var(--color-brand-green-dark); color:white; }
+  .story-controls button:not(:disabled):hover { background:var(--action); color:white; }
 </style>

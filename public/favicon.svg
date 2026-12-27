@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#1a5c38"/>
-  <text x="16" y="22" font-size="18" text-anchor="middle" fill="#faf7f2">🌿</text>
+  <rect width="32" height="32" rx="6" fill="#FAF8F1"/>
+  <path id="star" fill="#C9283E" d="M16 2l2 3.5h4L20 9l2 3.5h-4L16 16l-2-3.5h-4L12 9l-2-3.5h4Z"/>
+  <use href="#star" x="-7" y="13"/>
+  <use href="#star" x="7" y="13"/>
 </svg>

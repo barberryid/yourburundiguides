@@ -1,0 +1,34 @@
+---
+import WhatsAppLink from './WhatsAppLink.astro';
+import Icon from './Icon.astro';
+const steps = [
+  ['Send your dates and group size', 'Tell Gabriel when you arrive, what interests you and whether you need transport.'],
+  ['Get a suggested itinerary', 'We’ll suggest a route, explain travel times and tell you what we can fit into each day.'],
+  ['Agree on the plan and price', 'Check the itinerary and what your quote includes. We can adjust the plan before you commit.'],
+  ['Meet your guide', 'Gabriel or Ernest will meet you at the agreed spot. If you need an airport pickup, send your flight time in advance.'],
+];
+---
+<section class="shell section" id="how-it-works">
+  <div class="section-head"><h2>How booking works</h2><WhatsAppLink /></div>
+  <ol>
+    {steps.map(([title,body],index) => (
+      <li><span aria-hidden="true">0{index + 1}</span><h3>{title}</h3><p>{body}</p></li>
+    ))}
+  </ol>
+  <aside class="card" id="practical-information">
+    <div id="visa-arrival">
+      <h3>Before you arrive</h3>
+      <p>We can help with airport pickup, local SIM cards and currency exchange. Visa rules can change. Check official entry requirements before booking and again before you travel.</p>
+    </div>
+    <a class="text-link" href="/visa/">Visa and arrival advice <Icon name="arrow" /></a>
+  </aside>
+</section>
+<style>
+  ol { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--gap); margin:2rem 0; }
+  li { border-top:1px solid var(--rule); padding-top:1rem; }
+  span { color:var(--red); display:block; font-size:clamp(2rem,3.8vw,4rem); font-weight:800; letter-spacing:-.05em; }
+  p { margin-top:.8rem; }
+  aside { display:flex; align-items:center; gap:1rem 2rem; flex-wrap:wrap; justify-content:space-between; }
+  @media(max-width:65rem) { ol { grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:38rem) { ol { grid-template-columns:1fr; } }
+</style>

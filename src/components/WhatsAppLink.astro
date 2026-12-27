@@ -1,0 +1,8 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+interface Props { subtle?: boolean }
+---
+<a href={site.whatsappLink} target="_blank" rel="noopener noreferrer" class={Astro.props.subtle ? 'text-link' : 'btn-green'}>
+  <slot>WhatsApp Gabriel</slot><Icon name="external" />
+</a>

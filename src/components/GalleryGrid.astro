@@ -1,35 +1,24 @@
 ---
 import { galleryImages } from '../data/gallery';
-
-interface Props {
-  preview?: boolean;
-  limit?: number;
-}
-
-const { preview = false, limit = 12 } = Astro.props;
-const images = galleryImages.slice(0, limit);
+import Photo from './Photo.astro';
 ---
-
-<div class="grid grid-cols-2 gap-3 md:grid-cols-4">
-  {images.map((img) => (
-    <div class="overflow-hidden rounded-xl border border-[var(--color-brand-border)] bg-white shadow-sm">
-      <img
-        src={img.src}
-        alt={img.alt}
-        class="aspect-[4/3] w-full object-cover transition-transform duration-300 hover:scale-105"
-        loading="lazy"
-        decoding="async"
-        width="640"
-        height="480"
-      />
-    </div>
+<div class="gallery">
+  {galleryImages.map((photo, index) => (
+    <figure>
+      <div>
+        <Photo src={photo.src} alt={photo.alt} priority={index === 0} class="cover"
+          sizes="(max-width: 36rem) 94vw, (max-width: 65rem) 46vw, (max-width: 106rem) 30vw, 512px" />
+      </div>
+      <figcaption>{photo.alt}</figcaption>
+    </figure>
   ))}
 </div>
-
-{preview && (
-  <div class="text-center mt-10">
-    <a href="/photos/" class="btn-green">
-      See all photos
-    </a>
-  </div>
-)}
+<style>
+  .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap); }
+  figure div { overflow:hidden; aspect-ratio:4/3; border-radius:var(--radius); background:var(--botanical); }
+  figcaption { margin-top:.65rem; font-size:1.0625rem; font-weight:500; line-height:1.4; }
+  figure :global(img) { transition:transform .2s; }
+  @media(hover:hover) and (prefers-reduced-motion:no-preference) { figure:hover :global(img) { transform:scale(1.025); } }
+  @media(max-width:65rem) { .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:36rem) { .gallery { grid-template-columns:minmax(0,1fr); } }
+</style>

@@ -1,50 +1,74 @@
 ---
 import { services } from '../data/services';
-import SectionHeading from './SectionHeading.astro';
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import WhatsAppLink from './WhatsAppLink.astro';
 
-interface Props {
-  preview?: boolean;
-}
-
+interface Props { preview?: boolean }
 const { preview = false } = Astro.props;
-const displayServices = preview ? services.slice(0, 4) : services;
+const highlights = [
+  {
+    title: 'Private Tours & Local Experiences', theme: 'botanical',
+    description: 'Spend a morning exploring Bujumbura or a day visiting Gishora. We’ll shape the route around your interests and pace.',
+    photo: 'guided-countryside-walk', alt: 'A group walking together along a green country lane',
+    anchor: 'private-guiding', link: 'Explore private tours',
+  },
+  {
+    title: 'Airport Transfers & Private Drivers', theme: 'sand',
+    description: 'We can meet you at the airport and take you to your accommodation. Tell us where you’re heading next and we’ll help arrange a driver.',
+    photo: 'guests-guide-bujumbura', alt: 'Two visitors with their guide outside the terminal at Bujumbura airport',
+    anchor: 'airport-pickup', link: 'Plan an airport pickup',
+  },
+  {
+    title: 'Translation & Travel Assistance', theme: 'watermelon',
+    description: 'We speak English, French and Kirundi. We can help you talk to local businesses and make arrangements along the way.',
+    photo: 'bujumbura-market-pineapples', alt: 'A man holding a pineapple at a Bujumbura market',
+    anchor: 'translation', link: 'Explore translation support',
+  },
+];
 ---
-
-<section id="services" class="py-16 md:py-24 bg-[var(--color-brand-sand)]">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <SectionHeading
-      title="What we can help with"
-      subtitle="Practical support before and during your Burundi trip."
-    />
-
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-      {displayServices.map((service) => (
-        <article class="card flex h-full flex-col">
-          <h3 class="mb-3 text-lg font-bold text-[var(--color-brand-green-dark)]">{service.title}</h3>
-          <p class="mb-5 text-base leading-8 text-[var(--color-brand-muted)]">{service.description}</p>
-          {service.bestFor && (
-            <div class="mt-auto">
-              <p class="mb-2 text-base font-bold leading-7 text-[var(--color-brand-green-dark)]">Best for:</p>
-              <ul class="space-y-2">
-                {service.bestFor.map((item) => (
-                  <li class="flex gap-2 text-base leading-7 text-[var(--color-brand-charcoal)]">
-                    <span class="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[var(--color-brand-gold)]"></span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+<section id="services" class="shell section">
+  <div class="section-head">
+    <h2>{preview ? 'Our services' : 'How we can help'}</h2>
+    {preview && <a class="text-link" href="/services/">All services <Icon name="arrow" /></a>}
+  </div>
+  {preview ? (
+    <div class="trio">
+      {highlights.map(item => (
+        <article class:list={['highlight',item.theme]}>
+          <Photo src={`/images/gallery/${item.photo}.jpg`} alt={item.alt} class="service-image"
+            widths={[360, 480, 640, 720, 960]} quality={72}
+            sizes="(max-width: 42rem) 94vw, (max-width: 59rem) 38vw, (max-width: 106rem) 30vw, 512px" />
+          <div class="description">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <a class="text-link" href={`/services/#${item.anchor}`}>{item.link}<Icon name="arrow" /></a>
+          </div>
         </article>
       ))}
     </div>
-
-    {preview && (
-      <div class="text-center mt-10">
-        <a href="/services/" class="btn-green">
-          View all services
-        </a>
-      </div>
-    )}
-  </div>
+  ) : (
+    <div class="duo">
+      {services.map(service => (
+        <article class="card description" id={service.anchor}>
+          <h3>{service.title}</h3>
+          <p>{service.description}</p>
+          {service.bestFor && <ul class="checklist">{service.bestFor.map(item => <li>{item}</li>)}</ul>}
+          <WhatsAppLink subtle>Ask about {service.title.toLowerCase()}</WhatsAppLink>
+        </article>
+      ))}
+    </div>
+  )}
 </section>
+<style>
+  .highlight { display:flex; flex-direction:column; border-radius:var(--radius); }
+  .highlight :global(.service-image) { width:100%; aspect-ratio:1.55; object-fit:cover; object-position:50% 46%; border-radius:var(--radius) var(--radius) 0 0; }
+  .highlight:nth-child(3) :global(img) { object-position:50% 26%; }
+  .description { padding:var(--pad); display:flex; flex-direction:column; align-items:start; gap:1rem; flex:1; }
+  .description :global(.text-link) { margin-top:auto; }
+  .duo .card:nth-child(4n+2), .duo .card:nth-child(4n+3) { background:var(--botanical); }
+  @media(min-width:42rem) and (max-width:59rem) {
+    .highlight { display:grid; grid-template-columns:40% 1fr; }
+    .highlight :global(.service-image) { height:100%; border-radius:var(--radius) 0 0 var(--radius); }
+  }
+</style>

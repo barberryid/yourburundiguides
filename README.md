@@ -69,38 +69,19 @@ Edit the JSON content files or use the CMS instead of hard-coding repeated conte
 
 ## Homepage Flow
 
-The homepage currently follows this structure:
+The homepage opens with a live wordmark, introduction, Gabriel’s portrait and the four guide benefits. Services and profiles come next, followed by Discover Burundi, reviews, booking, quotes, FAQ and the contact panel. Shared navigation lives in `src/data/navigation.ts`.
 
-1. Hero
-2. Trust strip
-3. Jump links
-4. How booking works
-5. Meet your Burundi guides
-6. What we can help with
-7. Why travel with a local Burundi guide?
-8. Popular Burundi trips
-9. Prices and quotes
-10. What visitors say
-11. Photos from Burundi
-12. Burundi visa and arrival help
-13. Common questions
-14. Final WhatsApp CTA
-15. Sticky mobile WhatsApp CTA
+The original section IDs still work. Travel Advice links to `/#practical-information` and `/#faq`. The service links use permanent IDs on the individual service records, so reordering them in the CMS keeps the same destinations.
 
-The homepage includes anchor IDs for jump links:
+## Replacing the homepage portrait
 
-- `#how-it-works`
-- `#guides`
-- `#services`
-- `#trips`
-- `#prices`
-- `#reviews`
-- `#faq`
-- `#contact`
+1. Save a new compressed JPG, PNG or WebP under `public/images/hero/`. Keep both profile photos under `public/images/guides/` and leave the drummers image in place for Discover Burundi.
+2. In `src/content-data/home.json`, edit only `heroPhoto`. Set `src` to the new public path, for example `/images/hero/gabriel-and-ernest.jpg`. When both guides appear, set `alt` to “Gabriel Ndikumana and Ernest Bukuru, local guides in Burundi”. Set `position` to the horizontal and vertical focal point in percentages. Start with `50% 12%` and check both faces.
+3. Run `npm run build` and `npm run preview`. Check the crop on a phone, tablet and desktop. Astro reads the dimensions and produces responsive WebP files. The same fields appear in Pages CMS under Homepage introduction → Homepage portrait.
 
 ## WhatsApp Handling
 
-The main WhatsApp number is configured in `src/data/site.ts`:
+The main WhatsApp number and message are configured in `src/content-data/contact.json` and shared through `src/data/site.ts`:
 
 ```text
 +257 69 52 87 84
@@ -112,16 +93,7 @@ The `whatsappLink` uses `wa.me` with a URL-encoded prefilled message. Keep all W
 
 Global design tokens and component classes are in `src/styles/global.css`.
 
-The current design direction is warm, practical, and trustworthy:
-
-- Warm cream page background
-- Deep green headings and navigation
-- White/light neutral cards
-- WhatsApp green reserved for WhatsApp actions
-- Gold accent for focus rings and small emphasis
-- Rounded cards, subtle borders, and restrained shadows
-
-The mobile sticky WhatsApp CTA is controlled by `.mobile-sticky-whatsapp` and appears below `768px`.
+Figtree is served locally from `public/fonts/figtree.woff2` with its SIL Open Font licence. The palette and layout primitives are in the shared stylesheet. Header and in-page links make WhatsApp available without a fixed overlay.
 
 ## Images
 
@@ -144,7 +116,7 @@ The site uses:
 - Open Graph and Twitter metadata
 - JSON-LD structured data on the homepage
 - Semantic page structure with header, nav, main, sections, and footer
-- Keyboard-accessible FAQ buttons with `aria-expanded` and `aria-controls`
+- Native FAQ disclosures and keyboard-accessible navigation
 - Visible focus styles through `:focus-visible`
 
 ## Deployment

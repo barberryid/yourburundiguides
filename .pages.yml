@@ -315,16 +315,26 @@ content:
         label: Introduction
         type: text
         required: true
-      - name: image
-        label: Hero photo
-        type: image
+      - name: planning
+        label: Travel planning paragraph
+        type: text
         required: true
-        description: Choose an image from the library or upload a compressed JPG, PNG or
-          WebP.
-      - name: imageAlt
-        label: Photo description
-        type: string
-        required: true
+      - name: heroPhoto
+        label: Homepage portrait
+        type: object
+        fields:
+          - name: src
+            label: Hero photo
+            type: image
+            required: true
+          - name: alt
+            label: Photo description
+            type: string
+            required: true
+          - name: position
+            label: Focal point (horizontal and vertical percentages)
+            type: string
+            required: true
   - name: services
     label: Services
     type: file
@@ -341,6 +351,11 @@ content:
           min: 1
           collapsible: true
         fields:
+          - name: anchor
+            label: Permanent link ID
+            type: string
+            required: false
+            hidden: true
           - name: icon
             label: Icon
             type: string

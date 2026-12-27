@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 ---
-
 <!doctype html>
 <html lang="en">
   <head>
@@ -10,13 +11,15 @@ import '../styles/global.css';
     <meta name="robots" content="noindex, nofollow" />
     <title>Website editor | Your Burundi Guides</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
   </head>
-  <body class="min-h-screen bg-[var(--color-brand-cream)] text-[var(--color-brand-charcoal)]">
-    <main class="mx-auto max-w-2xl px-6 py-16 sm:py-24">
-      <a href="/" class="font-bold text-[var(--color-brand-green-dark)] underline underline-offset-4">Your Burundi Guides</a>
+  <body>
+    <a class="skip" href="#main-content">Skip to content</a>
+    <Header />
+    <main class="reading section" id="main-content" tabindex="-1">
       <div class="card mt-8 p-6 sm:p-10">
         <p class="eyebrow mb-3">For our team</p>
-        <h1 class="text-4xl font-bold text-[var(--color-brand-green-dark)]">Website editor</h1>
+        <h1>Website editor</h1>
         <p class="mt-5 text-lg leading-8">Update our services, tours, photos, prices, guide profiles, blog posts and visual stories.</p>
         <a href="https://app.pagescms.org/" class="btn-green mt-8 inline-flex">Sign in to edit the website</a>
         <ol class="mt-8 list-decimal space-y-3 pl-5 leading-7">
@@ -25,8 +28,9 @@ import '../styles/global.css';
           <li>For blog posts and stories, save as Draft while working. Set the status to Published when ready. Other content changes publish on save, usually within a few minutes.</li>
         </ol>
         <p class="mt-6 text-base leading-7">Open <strong>Blog posts</strong> or <strong>Web stories / media</strong> to fill a starter draft or click <strong>Add item</strong>. Create new categories in <strong>Categories (posts and stories)</strong>, then select them in your post or story.</p>
-        <p class="mt-6 text-sm leading-6 text-[var(--color-brand-muted)]">Access is by invitation. If you cannot see the project, ask the website owner to check your access. For photos, upload a compressed JPG, PNG or WebP and add a short description.</p>
+        <p class="mt-6">Access is by invitation. If you cannot see the project, ask the website owner to check your access. For photos, upload a compressed JPG, PNG or WebP and add a short description.</p>
       </div>
     </main>
+    <Footer />
   </body>
 </html>

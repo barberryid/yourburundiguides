@@ -5,88 +5,36 @@ import WhatsAppCTA from '../components/WhatsAppCTA.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import { site, pageMeta } from '../data/site';
 ---
-
-<BaseLayout
-  title={pageMeta.prices.title}
-  description={pageMeta.prices.description}
-  canonical={`${site.siteUrl}/prices/`}
->
-  <!-- Page header -->
-  <div class="bg-[var(--color-brand-green-dark)] text-white py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl">
-        <p class="eyebrow mb-3">Pricing</p>
-        <h1 class="display-title text-balance mb-5 text-5xl md:text-6xl">Burundi Guide Prices</h1>
-        <p class="text-xl leading-9 text-white/80">
-          Prices depend on the route, number of people, transport needs, and length of the trip. Contact Gabriel on WhatsApp for a clear quote before you travel.
-        </p>
+<BaseLayout title={pageMeta.prices.title} description={pageMeta.prices.description} canonical={`${site.siteUrl}/prices/`}>
+  <SectionHeading title="Burundi guide prices" theme="sand"
+    subtitle="We quote each trip individually. Send us your dates, group size and the places you’d like to visit so Gabriel can work out the cost." />
+  <PriceCards />
+  <section class="shell section">
+    <h2>What’s in your quote?</h2>
+    <p class="lead mt-4">These are the usual arrangements. Gabriel will confirm exactly what your trip covers.</p>
+    <div class="duo mt-8">
+      <div class="card botanical">
+        <h3>Typically included</h3>
+        <ul class="checklist mt-5">
+          <li>Guiding for the agreed hours or days</li>
+          <li>Private transport for trips outside walking distance of your accommodation</li>
+          <li>Translation and help communicating in Kirundi and French</li>
+          <li>Basic itinerary planning before you arrive</li>
+        </ul>
       </div>
-    </div>
-  </div>
-
-  <PriceCards preview={false} />
-
-  <!-- Price transparency note -->
-  <section class="py-12 bg-[var(--color-brand-bg-light)]">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="card">
-        <h2 class="text-xl font-bold text-[var(--color-brand-green-dark)] mb-4">How pricing works</h2>
-        <div class="space-y-4 text-base leading-8 text-[var(--color-brand-muted)]">
-          <p>
-            Prices are not fixed because every trip is different. The main factors that affect the total are: the number of people in your group, how many days you need a guide, whether you need private transport, which destinations you want to visit, and whether you need airport pickup.
-          </p>
-          <p>
-            Gabriel will give you a clear breakdown before you agree to anything. There are no hidden fees. If you want to adjust the plan, he will update the price accordingly.
-          </p>
-          <p>
-            Payment arrangements are agreed directly between you and Gabriel. He will explain the options when you contact him.
-          </p>
-        </div>
+        <h3>Separate costs</h3>
+        <p class="mt-5"><strong>Accommodation</strong> is separate. Gabriel can recommend places to stay for your budget.</p>
+        <p class="mt-4"><strong>Entry fees</strong> are separate too. Parks, sanctuaries and other sites charge their own fees.</p>
       </div>
     </div>
   </section>
-
-  <!-- What is included -->
-  <section class="py-12 bg-[var(--color-brand-sand)]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <SectionHeading
-        title="What is typically included"
-        subtitle="Standard inclusions for most bookings. Gabriel will confirm exactly what is covered for your specific trip."
-      />
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
-        {[
-          { icon: '✅', label: 'Guide time', note: 'Your guide for the agreed hours or days' },
-          { icon: '✅', label: 'Private transport', note: 'For trips outside walking distance of your accommodation' },
-          { icon: '✅', label: 'Local communication', note: 'Translation and help communicating in Kirundi and French' },
-          { icon: '✅', label: 'Itinerary planning', note: 'Basic planning help before you arrive' },
-          { icon: '❌', label: 'Accommodation', note: 'Not included — Gabriel can recommend options' },
-          { icon: '❌', label: 'Entry fees', note: 'Parks, sanctuaries, and sites charge their own entrance fees' },
-        ].map((item) => (
-          <div class="flex items-start gap-3 p-4 rounded-lg bg-[var(--color-brand-bg-light)]">
-            <span class="text-lg flex-shrink-0">{item.icon}</span>
-            <div>
-              <p class="font-semibold text-[var(--color-brand-charcoal)]">{item.label}</p>
-              <p class="text-sm leading-6 text-[var(--color-brand-muted)]">{item.note}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <!-- Internal links -->
-      <div class="mt-10 flex flex-wrap justify-center gap-4 text-sm">
-        <a href="/services/" class="text-[var(--color-brand-green)] underline hover:text-[var(--color-brand-green-dark)]">
-          View all private guiding services in Burundi
-        </a>
-        <span class="text-[var(--color-brand-border)]">·</span>
-        <a href="/contact/" class="text-[var(--color-brand-green)] underline hover:text-[var(--color-brand-green-dark)]">
-          Ask Gabriel for a Burundi guide quote
-        </a>
-      </div>
-    </div>
+  <section class="reading section space-y-5">
+    <h2>How pricing works</h2>
+    <p>Your quote depends on the number of people, the days you need a guide, your destinations and whether you need private transport or airport pickup.</p>
+    <p>Gabriel will give you a clear breakdown before you agree to anything. There are no hidden fees. If you adjust the plan, he’ll update the price.</p>
+    <p>You’ll agree on payment arrangements directly with Gabriel. He’ll explain your options when you contact him.</p>
+    <div class="actions"><a href="/services/" class="text-link">View all services</a><a href="/contact/" class="text-link">Contact Gabriel</a></div>
   </section>
-
-  <WhatsAppCTA
-    heading="Ask for a quote"
-    subtext="Tell Gabriel your travel dates, group size, and what you want to do. He will reply with a clear price."
-  />
+  <WhatsAppCTA heading="Ask Gabriel for a quote" />
 </BaseLayout>

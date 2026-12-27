@@ -1,49 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 import GalleryGrid from '../components/GalleryGrid.astro';
 import WhatsAppCTA from '../components/WhatsAppCTA.astro';
-import { galleryImages } from '../data/gallery';
 import { site, pageMeta } from '../data/site';
 ---
-
-<BaseLayout
-  title={pageMeta.photos.title}
-  description={pageMeta.photos.description}
-  canonical={`${site.siteUrl}/photos/`}
->
-  <!-- Page header -->
-  <div class="bg-[var(--color-brand-green-dark)] text-white py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl">
-        <p class="eyebrow mb-3">Gallery</p>
-        <h1 class="display-title text-balance mb-5 text-5xl md:text-6xl">Burundi Travel Photos</h1>
-        <p class="text-xl leading-9 text-white/80">
-          Images from guided trips — the royal drummers, Lake Tanganyika, tea hills and waterfalls, cultural visits, and wildlife safaris and gorilla treks arranged with our guides.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <section class="py-16 bg-[var(--color-brand-cream)]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <GalleryGrid preview={false} limit={galleryImages.length} />
-
-      <!-- Internal links -->
-      <div class="mt-12 flex flex-wrap justify-center gap-4 text-sm">
-        <a href="/services/" class="text-[var(--color-brand-green)] underline hover:text-[var(--color-brand-green-dark)]">
-          View private guiding services in Burundi
-        </a>
-        <span class="text-[var(--color-brand-border)]">·</span>
-        <a href="/contact/" class="text-[var(--color-brand-green)] underline hover:text-[var(--color-brand-green-dark)]">
-          Plan your own Burundi trip with Gabriel
-        </a>
-      </div>
+<BaseLayout title={pageMeta.photos.title} description={pageMeta.photos.description} canonical={`${site.siteUrl}/photos/`}>
+  <SectionHeading title="Burundi travel photos" theme="sand" gallery
+    subtitle="Join us at the drum sanctuary, on Lake Tanganyika and in the tea hills. We’ve also included photos from our regional trips to Rwanda, Uganda and the DRC." />
+  <section class="shell section" aria-label="Photographs from our trips">
+    <GalleryGrid />
+    <div class="actions mt-10">
+      <a href="/services/" class="text-link">See our guiding services</a>
+      <a href="/things-to-do/" class="text-link">Explore trip ideas</a>
+      <a href="/contact/" class="text-link">Contact Gabriel</a>
     </div>
   </section>
-
-  <WhatsAppCTA
-    heading="Want to see Burundi for yourself?"
-    subtext="Message Gabriel on WhatsApp to plan your trip."
-    variant="green"
-  />
+  <WhatsAppCTA heading="Want to see Burundi for yourself?" />
 </BaseLayout>
