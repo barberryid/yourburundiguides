@@ -9,7 +9,7 @@ import { reviews } from '../data/reviews';
 import { site, pageMeta } from '../data/site';
 const tripadvisorUrl = 'https://www.tripadvisor.com/Attraction_Review-g293771-d32861065-Reviews-Burundi_Guides-Bujumbura_Bujumbura_Mairie_Province.html';
 ---
-<BaseLayout title={pageMeta.reviews.title} description={pageMeta.reviews.description} canonical={`${site.siteUrl}/reviews/`}>
+<BaseLayout pageType="CollectionPage" title={pageMeta.reviews.title} description={pageMeta.reviews.description} canonical={`${site.siteUrl}/reviews/`}>
   <SectionHeading title="Reviews from travellers"
     subtitle="Here’s what our visitors have shared about travelling with us in Burundi.">
     <a class="text-link mt-4" href={tripadvisorUrl} target="_blank" rel="noopener noreferrer">Read more on Tripadvisor <Icon name="external" /></a>

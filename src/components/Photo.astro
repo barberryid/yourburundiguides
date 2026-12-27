@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import { photoSource } from '../lib/media';
 
 interface Props {
   src: string;
@@ -13,11 +13,7 @@ interface Props {
 }
 
 const { src, alt, sizes, widths = [360, 540, 800, 1080], priority = false, quality = 78, class: className } = Astro.props;
-// Keep original CMS paths and social previews. Astro builds the smaller WebP variants.
-const photos = import.meta.glob<ImageMetadata>('/public/images/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', { import: 'default' });
-const load = photos[`/public${src}`];
-if (!load) throw new Error(`Missing local photo: ${src}`);
-const photo = await load();
+const photo = await photoSource(src);
 const candidates = [...new Set(widths.map(width => Math.min(width, photo.width)))];
 ---
 <Image src={photo} alt={alt} class={className} sizes={sizes} widths={candidates} width={Math.max(...candidates)}

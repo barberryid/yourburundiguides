@@ -21,3 +21,10 @@
 /blog                   /blog/                   301
 /stories                /stories/                301
 /sitemap.xml            /sitemap-index.xml       301
+
+# Keep links to the old Google Sites pages working with a final slash too.
+/home/                    /                        301
+/best-things-to-do/       /things-to-do/           301
+/burundi-visa-easy/       /visa/                   301
+/photos/2020-photos/      /photos/                 301
+/photos/2024-photos/      /photos/                 301

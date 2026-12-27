@@ -5,25 +5,26 @@ import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
 import { publishedPosts, categoryFor, formatDate, type Entry } from '../../data/editorial';
 import { renderMarkdown } from '../../lib/markdown.mjs';
 import { site } from '../../data/site';
+import { absolute, agencyId } from '../../data/seo';
+import { articleImage } from '../../lib/media';
 export function getStaticPaths() { return publishedPosts.map(post => ({params:{slug:post.slug}, props:{post}})); }
 interface Props { post: Entry }
 const { post } = Astro.props;
 const category = categoryFor(post.category);
-const body = await renderMarkdown(post.body!);
+const body = await renderMarkdown(post.body!, articleImage);
+const related = publishedPosts.filter(entry => entry.slug !== post.slug && entry.category === post.category).slice(0, 3);
 const url = `${site.siteUrl}/blog/${post.slug}/`;
 const structuredData = {
-  '@context':'https://schema.org', '@type':'BlogPosting', headline:post.title,
+  '@context':'https://schema.org', '@type':'BlogPosting', '@id':url + '#article', headline:post.title, inLanguage:'en',
   description:post.metaDescription, datePublished:post.publishDate, articleSection:category.name,
-  image:new URL(post.featuredImage, site.siteUrl).href, mainEntityOfPage:url, url,
-  author:{'@type':'Organization', name:site.name, url:site.siteUrl},
-  publisher:{'@type':'Organization', name:site.name, url:site.siteUrl},
+  image:new URL(post.featuredImage, site.siteUrl).href, mainEntityOfPage:{ '@id':url + '#webpage' }, url,
+  author:{'@type':'Organization', '@id':agencyId, name:site.name, url:absolute('/')},
+  publisher:{'@type':'Organization', '@id':agencyId, name:site.name, url:absolute('/')},
 };
 ---
-<BaseLayout title={post.seoTitle} description={post.metaDescription} canonical={url} ogImage={post.featuredImage} ogImageAlt={post.featuredImageAlt} ogType="article" structuredData={structuredData}>
-  <article class="shell section">
+<BaseLayout category={{href:'/blog/category/' + category.slug + '/', label:category.name}} breadcrumb={post.title} title={post.seoTitle} description={post.metaDescription} canonical={url} ogImage={post.featuredImage} ogImageAlt={post.featuredImageAlt} ogType="article" published={post.publishDate} structuredData={structuredData}>
+  <article class="shell section !mt-6">
     <div class="reading-column">
-      <a href="/blog/" class="text-link">← All blog posts</a>
-      <p class="mt-6 font-bold underline"><a href={`/blog/category/${category.slug}/`}>{category.name}</a></p>
       <h1 class="mt-3">{post.title}</h1>
       <p class="mt-5 text-base">By {site.name} · <time datetime={post.publishDate}>{formatDate(post.publishDate)}</time></p>
     </div>
@@ -31,6 +32,14 @@ const structuredData = {
       sizes="(max-width: 68rem) 94vw, 1024px" widths={[400, 640, 960, 1280, 1920]} />
     <div class="reading-column">
       <div class="blog-prose mt-10" set:html={body} />
+      {related.length > 0 && (
+        <aside class="card botanical mt-10">
+          <h2 class="text-2xl">More from our Burundi guides</h2>
+          <ul class="mt-4 space-y-3">
+            {related.map(entry => <li><a href={`/blog/${entry.slug}/`} class="text-link">{entry.title}</a></li>)}
+          </ul>
+        </aside>
+      )}
     </div>
   </article>
   <WhatsAppCTA heading="Plan your own Burundi trip" subtext="Talk to a local guide about your dates, interests and travel plans." />

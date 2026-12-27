@@ -8,7 +8,7 @@ const { slides, ratio } = Astro.props;
   <div role="group" class="story-track" data-story-track tabindex="0" aria-label="Story slides. Swipe or use the Previous and Next buttons.">
     {slides.map((slide, i) => <figure class="story-slide" aria-label={`Slide ${i + 1} of ${slides.length}`}>
       <div class="story-frame">
-        {slide.type === 'video' ? <video src={slide.video} poster={slide.poster} controls playsinline preload="none" aria-label={slide.caption}>
+        {slide.type === 'video' ? <video src={slide.video} poster={slide.poster} controls playsinline preload="none" aria-label={slide.alt || slide.caption}>
           <p>Your browser cannot play this video. <a href={slide.video}>Open the video</a>.</p>
         </video> : <Photo src={slide.image!} alt={slide.alt!} priority={i === 0} sizes={ratio === '1:1' ? '(max-width: 38rem) 94vw, 576px' : '(max-width: 26rem) 94vw, 384px'} />}
       </div>
@@ -21,7 +21,7 @@ const { slides, ratio } = Astro.props;
     <span aria-live="polite" aria-atomic="true" data-story-counter>1 / {slides.length}</span>
     <button type="button" data-story-next aria-label="Next slide">Next →</button>
   </div>
-  <p class="mt-4 text-center text-base">Swipe through the story. Videos play when you press play.</p>
+  {slides.length > 1 && <p class="mt-4 text-center text-base">Swipe through the story. Videos play when you press play.</p>}
 </section>
 <script>
   document.querySelectorAll<HTMLElement>('[data-story-viewer]').forEach(viewer => {

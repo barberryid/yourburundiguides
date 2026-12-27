@@ -9,7 +9,8 @@
     "astro": "astro",
     "validate:content": "node scripts/validate-content.mjs && node scripts/validate-editorial.mjs",
     "test": "node --test tests/*.test.mjs",
-    "test:publishing": "node scripts/test-publishing.mjs"
+    "test:publishing": "node scripts/test-publishing.mjs",
+    "check:seo": "node scripts/check-seo.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
@@ -23,6 +24,7 @@
     "unified": "^11.0.5"
   },
   "devDependencies": {
+    "parse5": "7.3.0",
     "yaml": "^2.9.1"
   }
 }

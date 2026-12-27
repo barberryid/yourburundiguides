@@ -4,7 +4,14 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 
+import { absolute, breadcrumbs, pageSchema } from '../data/seo';
+import { previewImage } from '../lib/media';
+
 interface Props {
+  breadcrumb?: string;
+  category?: { href: string; label: string };
+  pageType?: 'WebPage' | 'ContactPage' | 'ImageGallery' | 'CollectionPage';
+  published?: string;
   title?: string;
   description?: string;
   canonical?: string;
@@ -25,24 +32,25 @@ const {
   ogDescription,
   ogImage = site.defaultOgImage,
   ogType = 'website',
-  ogImageAlt = 'Your Burundi Guides — private local guides in Burundi',
+  ogImageAlt = 'Two visitors playing drums with traditional Burundian drummers at Gishora',
+  breadcrumb,
+  category,
+  pageType = 'WebPage',
+  published,
   noindex = false,
   structuredData,
 } = Astro.props;
 
-const canonicalUrl = canonical
-  ? (canonical.startsWith('http') ? canonical : `${site.siteUrl}${canonical}`)
-  : new URL(Astro.url.pathname, site.siteUrl).href;
-
-// Ensure OG image is absolute
-const ogImageAbsolute = ogImage.startsWith('http')
-  ? ogImage
-  : `${site.siteUrl}${ogImage}`;
-
-const resolvedOgTitle = ogTitle ?? title;
-const resolvedOgDesc = ogDescription ?? description;
-
-const sdArray = structuredData
+const canonicalUrl = absolute(canonical || Astro.url.pathname);
+const clean = (value: string) => value.trim().replace(/\s+/g, ' ');
+const resolvedOgTitle = clean(ogTitle || title);
+const resolvedOgDesc = clean(ogDescription || description);
+const source = new URL(ogImage, site.siteUrl);
+const preview = source.origin === site.siteUrl ? await previewImage(source.pathname) : undefined;
+const ogImageAbsolute = preview ? absolute(preview.src) : source.href;
+const trail = noindex ? [] : breadcrumbs(new URL(canonicalUrl).pathname, breadcrumb, category);
+const sdArray = noindex ? [] : pageSchema(canonicalUrl, clean(title), clean(description), ogImageAbsolute, trail, pageType);
+const extra = structuredData
   ? Array.isArray(structuredData) ? structuredData : [structuredData]
   : [];
 ---
@@ -64,13 +72,13 @@ const sdArray = structuredData
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#FAF8F1" />
 
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{clean(title)}</title>
+    <meta name="description" content={clean(description)} />
     {noindex
       ? <meta name="robots" content="noindex, nofollow" />
-      : <meta name="robots" content="index, follow" />
+      : <meta name="robots" content="index, follow, max-image-preview:large" />
     }
-    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
 
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
@@ -78,7 +86,11 @@ const sdArray = structuredData
     <meta property="og:locale" content={site.defaultLocale} />
     <meta property="og:title" content={resolvedOgTitle} />
     <meta property="og:description" content={resolvedOgDesc} />
-    <meta property="og:url" content={canonicalUrl} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
+    {published && <meta property="article:published_time" content={published} />}
+    {preview && <meta property="og:image:width" content={String(preview.width)} />}
+    {preview && <meta property="og:image:height" content={String(preview.height)} />}
+    {preview && <meta property="og:image:type" content="image/jpeg" />}
     <meta property="og:image" content={ogImageAbsolute} />
     <meta property="og:image:alt" content={ogImageAlt} />
 
@@ -87,6 +99,7 @@ const sdArray = structuredData
     <meta name="twitter:title" content={resolvedOgTitle} />
     <meta name="twitter:description" content={resolvedOgDesc} />
     <meta name="twitter:image" content={ogImageAbsolute} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -94,7 +107,7 @@ const sdArray = structuredData
     <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Structured data -->
-    {sdArray.map((sd) => (
+    {[...sdArray, ...extra].map((sd) => (
       <script type="application/ld+json" set:html={JSON.stringify(sd).replace(/</g, '\\u003c')} />
     ))}
   </head>
@@ -102,8 +115,28 @@ const sdArray = structuredData
     <a class="skip" href="#main-content">Skip to content</a>
     <Header />
     <main id="main-content" tabindex="-1">
+      {trail.length > 0 && (
+        <nav class:list={['shell crumbs', { editorial: category }]} aria-label="Breadcrumb">
+          <ol>
+            {trail.map(({ href, label }, i) => (
+              <li>
+                {i > 0 && <span aria-hidden="true">/</span>}
+                {i === trail.length - 1 ? <span aria-current="page">{label}</span> : <a href={href}>{label}</a>}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
       <slot />
     </main>
     <Footer />
   </body>
 </html>
+<style>
+  .crumbs ol { display:flex; flex-wrap:wrap; gap:.3rem .65rem; margin-top:1rem; font-size:.95rem; line-height:1.55; }
+  .crumbs li { display:flex; gap:.65rem; overflow-wrap:anywhere; }
+  .crumbs a { color:var(--action); text-underline-offset:.2em; text-decoration:underline; font-weight:700; }
+  @media(max-width:48rem) {
+    .editorial li:last-child { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  }
+</style>

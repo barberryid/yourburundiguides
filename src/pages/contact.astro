@@ -4,7 +4,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import WhatsAppLink from '../components/WhatsAppLink.astro';
 import { site, pageMeta } from '../data/site';
 ---
-<BaseLayout title={pageMeta.contact.title} description={pageMeta.contact.description} canonical={`${site.siteUrl}/contact/`}>
+<BaseLayout pageType="ContactPage" title={pageMeta.contact.title} description={pageMeta.contact.description} canonical={`${site.siteUrl}/contact/`}>
   <SectionHeading title="Contact Your Burundi Guides" theme="watermelon"
     subtitle="WhatsApp is the quickest way to reach Gabriel. Send us your dates and plans and we’ll reply with options and a clear price.">
     <div class="actions mt-6">

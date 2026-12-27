@@ -12,11 +12,18 @@ import FAQ from '../components/FAQ.astro';
 import { faqs } from '../data/faqs';
 import { site, pageMeta } from '../data/site';
 
+import { absolute, agencyId, websiteId } from '../data/seo';
+import { previewImage } from '../lib/media';
+
+const image = await previewImage(site.defaultOgImage);
 const structuredData = [
   {
     '@context': 'https://schema.org',
     '@type': 'TravelAgency',
-    name: 'Your Burundi Guides',
+    '@id': agencyId,
+    name: site.name,
+    founder: { '@type':'Person', name:site.guides.gabriel.name, url:absolute('/#guides') },
+    image: absolute(image.src),
     description: pageMeta.home.description,
     url: site.siteUrl,
     telephone: site.whatsapp,
@@ -30,7 +37,6 @@ const structuredData = [
       '@type': 'Country',
       name: 'Burundi',
     },
-    availableLanguage: ['English', 'French', 'Kirundi'],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',
@@ -38,11 +44,12 @@ const structuredData = [
       email: site.email,
       availableLanguage: ['English', 'French', 'Kirundi'],
     },
-    priceRange: '$$',
   },
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': websiteId,
+    publisher: { '@id': agencyId },
     name: site.name,
     url: site.siteUrl,
   },

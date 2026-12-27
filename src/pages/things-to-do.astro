@@ -23,7 +23,7 @@ const structuredData = {
 };
 ---
 
-<BaseLayout
+<BaseLayout pageType="CollectionPage"
   title={pageMeta.thingsToDo.title}
   description={pageMeta.thingsToDo.description}
   canonical={`${site.siteUrl}/things-to-do/`}
@@ -31,6 +31,13 @@ const structuredData = {
 >
   <SectionHeading title="Things to do in Burundi" theme="sand"
     subtitle="Spend a morning on Lake Tanganyika, visit the drummers of Gishora or head into the tea hills. We can help you choose a route from Bujumbura." />
+  <aside class="shell mt-6 text-base">
+    <strong>Before choosing a route</strong>
+    <p class="mt-2">Check the <a class="underline" href="https://www.gov.uk/foreign-travel-advice/burundi">UK regional travel warnings</a>,
+      <a class="underline" href="https://www.gov.uk/foreign-travel-advice/burundi/safety-and-security">lake and road safety advice</a>
+      and your own government’s guidance. Some areas, including Rusizi National Park, are covered by travel warnings.
+      Check each country’s border status before planning a regional trip.</p>
+  </aside>
   {[destinations, regionalTours].map((group, index) => (
     <section class="shell section">
       <h2>{index === 0 ? 'In Burundi' : 'Tours beyond Burundi'}</h2>
@@ -47,7 +54,7 @@ const structuredData = {
             <h3>{tour.name}</h3>
             <p>{tour.description}</p>
             <ul class="checklist">{tour.tips.map(tip => <li>{tip}</li>)}</ul>
-            <WhatsAppLink subtle>Ask about {tour.name}</WhatsAppLink>
+            <WhatsAppLink subtle>{tour.name === 'Rusizi National Park' ? 'Ask about alternatives to Rusizi' : 'Ask about ' + tour.name}</WhatsAppLink>
           </article>
         ))}
       </div>

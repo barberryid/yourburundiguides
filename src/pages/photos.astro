@@ -5,7 +5,7 @@ import GalleryGrid from '../components/GalleryGrid.astro';
 import WhatsAppCTA from '../components/WhatsAppCTA.astro';
 import { site, pageMeta } from '../data/site';
 ---
-<BaseLayout title={pageMeta.photos.title} description={pageMeta.photos.description} canonical={`${site.siteUrl}/photos/`}>
+<BaseLayout pageType="ImageGallery" title={pageMeta.photos.title} description={pageMeta.photos.description} canonical={`${site.siteUrl}/photos/`}>
   <SectionHeading title="Burundi travel photos" theme="sand" gallery
     subtitle="Join us at the drum sanctuary, on Lake Tanganyika and in the tea hills. We’ve also included photos from our regional trips to Rwanda, Uganda and the DRC." />
   <section class="shell section" aria-label="Photographs from our trips">

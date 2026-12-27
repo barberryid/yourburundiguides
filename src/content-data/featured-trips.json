@@ -2,8 +2,8 @@
   "trips": [
     {
       "place": "Lake Tanganyika",
-      "desc": "One of the world's deepest lakes, right on Bujumbura's doorstep. Good for swimming, sunsets and relaxed lakeside stops.",
-      "bestFor": "Lake views, swimming, sunsets, easy time near Bujumbura",
+      "desc": "Watch the fishing boats over lunch by the lake, a short drive from central Bujumbura.",
+      "bestFor": "Lake views, photography and lakeside meals",
       "usually": "Half-day or relaxed local visit",
       "cta": "Ask about Lake Tanganyika"
     },
@@ -16,10 +16,10 @@
     },
     {
       "place": "Rusizi National Park",
-      "desc": "Wetlands, hippos, crocodiles and birds close to Bujumbura.",
+      "desc": "The wetlands near Bujumbura are home to hippos and birds. Official travel warnings cover the park.",
       "bestFor": "Wildlife, birds, short nature visits",
-      "usually": "Half-day or short guided visit",
-      "cta": "Ask about Rusizi"
+      "usually": "Choose an alternative while warnings apply",
+      "cta": "Ask about alternatives to Rusizi"
     },
     {
       "place": "Burundi Highlands",

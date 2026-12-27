@@ -6,10 +6,20 @@ import { publishedStories, categoriesFor, type Category } from '../../../data/ed
 export function getStaticPaths() { return categoriesFor(publishedStories).map(category => ({params:{slug:category.slug}, props:{category}})); }
 interface Props { category: Category }
 const {category} = Astro.props;
+const tips = category.slug === 'travel-tips';
+const title = tips ? 'Burundi Travel Tips on Video | Ideas for Your Route' : category.name + ' | Burundi visual stories';
+const description = tips ? 'Watch our guides share ideas for a Burundi itinerary, from the lakeshore in Bujumbura to the drummers of Gishora.' : `Burundi visual stories about ${category.name}. ${category.description || "Explore our local guides’ experiences."}`;
 ---
-<BaseLayout title={`${category.name} | Burundi Visual Stories`} description={category.description || `${category.name}: visual stories from Your Burundi Guides.`}>
-  <SectionHeading title={category.name} subtitle={category.description} theme="sand">
+<BaseLayout pageType="CollectionPage" breadcrumb={category.name} title={title} description={description}>
+  <SectionHeading title={tips ? "Burundi trip ideas on film" : category.name} subtitle={category.description} theme="sand">
     <a class="text-link mt-4" href="/stories/">All visual stories</a>
   </SectionHeading>
   <EditorialList entries={publishedStories.filter(p => p.category === category.slug)} allEntries={publishedStories} kind="stories" selected={category.slug} />
+  {tips && (
+    <section class="reading card sand mb-12">
+      <h2>From the screen to your itinerary</h2>
+      <p class="mt-4">For a few hours in Bujumbura, choose a lakeside lunch and a stop at a market. To hear the drums at Gishora, allow a full day and confirm the performance time before leaving the city.</p>
+      <p class="mt-4">Browse <a href="/photos/" class="underline">photos of the lake, drum sanctuary and highlands</a> or ask about a <a href="/services/#day-trips" class="underline">private day trip</a>.</p>
+    </section>
+  )}
 </BaseLayout>

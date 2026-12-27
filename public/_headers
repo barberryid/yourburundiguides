@@ -11,3 +11,12 @@
 
 /admin/*
   X-Robots-Tag: noindex, nofollow
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+https://yourburundiguides.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.yourburundiguides.pages.dev/*
+  X-Robots-Tag: noindex

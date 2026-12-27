@@ -12,9 +12,9 @@ const { entries, allEntries, kind, selected } = Astro.props;
     ))}
   </nav>
   {entries.length ? <div class="editorial-grid">
-    {entries.map(entry => (
-      <article class="card !p-0">
-        <Photo src={entry.featuredImage} alt={entry.featuredImageAlt} class="editorial-thumbnail"
+    {entries.map((entry, i) => (
+      <article class:list={['card !p-0', { portrait:entry.aspectRatio === '9:16' }]}>
+        <Photo priority={i === 0} src={entry.featuredImage} alt={entry.featuredImageAlt} class="editorial-thumbnail"
           sizes="(max-width: 42rem) 94vw, (max-width: 65rem) 46vw, 30vw" />
         <div class="p-6">
           <p class="text-base font-bold text-[var(--action)]">{categoryFor(entry.category).name}{kind === 'stories' && ` · ${entry.aspectRatio === '1:1' ? 'Square' : 'Vertical'} story`}</p>
@@ -38,4 +38,5 @@ const { entries, allEntries, kind, selected } = Astro.props;
   .category-links a[aria-current], .category-links a:hover { background:var(--action); color:white; }
   .editorial-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr)); gap:1.5rem; }
   :global(.editorial-thumbnail) { border-radius:var(--radius) var(--radius) 0 0; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; }
+  .portrait :global(.editorial-thumbnail) { aspect-ratio:3/4; }
 </style>
