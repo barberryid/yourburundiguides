@@ -17,7 +17,7 @@ interface Props {
   canonical?: string;
   ogTitle?: string;
   ogDescription?: string;
-  ogImage?: string;
+  ogImage?: string | { src: string; width: number; height: number };
   ogType?: string;
   ogImageAlt?: string;
   noindex?: boolean;
@@ -45,8 +45,9 @@ const canonicalUrl = absolute(canonical || Astro.url.pathname);
 const clean = (value: string) => value.trim().replace(/\s+/g, ' ');
 const resolvedOgTitle = clean(ogTitle || title);
 const resolvedOgDesc = clean(ogDescription || description);
-const source = new URL(ogImage, site.siteUrl);
-const preview = source.origin === site.siteUrl ? await previewImage(source.pathname) : undefined;
+const source = new URL(typeof ogImage === 'string' ? ogImage : ogImage.src, site.siteUrl);
+const preview = typeof ogImage !== 'string' ? ogImage
+  : source.origin === site.siteUrl ? await previewImage(source.pathname) : undefined;
 const ogImageAbsolute = preview ? absolute(preview.src) : source.href;
 const trail = noindex ? [] : breadcrumbs(new URL(canonicalUrl).pathname, breadcrumb, category);
 const sdArray = noindex ? [] : pageSchema(canonicalUrl, clean(title), clean(description), ogImageAbsolute, trail, pageType);
@@ -88,10 +89,10 @@ const extra = structuredData
     <meta property="og:description" content={resolvedOgDesc} />
     {!noindex && <meta property="og:url" content={canonicalUrl} />}
     {published && <meta property="article:published_time" content={published} />}
+    <meta property="og:image" content={ogImageAbsolute} />
     {preview && <meta property="og:image:width" content={String(preview.width)} />}
     {preview && <meta property="og:image:height" content={String(preview.height)} />}
     {preview && <meta property="og:image:type" content="image/jpeg" />}
-    <meta property="og:image" content={ogImageAbsolute} />
     <meta property="og:image:alt" content={ogImageAlt} />
 
     <!-- Twitter Card -->

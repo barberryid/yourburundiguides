@@ -13,9 +13,18 @@ import { faqs } from '../data/faqs';
 import { site, pageMeta } from '../data/site';
 
 import { absolute, agencyId, websiteId } from '../data/seo';
-import { previewImage } from '../lib/media';
+import { getImage } from 'astro:assets';
+import { photoSource } from '../lib/media';
+import { heroPhoto } from '../content-data/home.json';
 
-const image = await previewImage(site.defaultOgImage);
+// Center both faces in square thumbnails and wide link previews.
+const portrait = await photoSource(heroPhoto.src);
+const width = Math.min(1200, portrait.width, Math.floor(portrait.height * 4 / 3));
+const height = Math.round(width * 3 / 4);
+const image = await getImage({
+  src: portrait, width, height, fit: 'cover', position: 'top', format: 'jpg', quality: 85,
+});
+
 const structuredData = [
   {
     '@context': 'https://schema.org',
@@ -72,6 +81,8 @@ const structuredData = [
   title={pageMeta.home.title}
   description={pageMeta.home.description}
   canonical="https://www.yourburundiguides.com/"
+  ogImage={{ src: image.src, width, height }}
+  ogImageAlt={heroPhoto.alt}
   structuredData={structuredData}
 >
   <Hero />
